@@ -60,12 +60,7 @@ class MainActivity : AppCompatActivity() {
         // Re-selecting the current tab does nothing (instead of reloading it)
         binding.bottomNav.setOnItemReselectedListener { }
 
-        binding.fabAdd.setOnClickListener {
-            // Add-medicine flow arrives in Phase 4
-            Snackbar.make(binding.root, R.string.coming_next, Snackbar.LENGTH_SHORT)
-                .setAnchorView(binding.fabAdd)
-                .show()
-        }
+        binding.fabAdd.setOnClickListener { openAddMedicine() }
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val showBar = destination.id in topLevelDestinations
@@ -85,6 +80,18 @@ class MainActivity : AppCompatActivity() {
                     Snackbar.make(binding.root, R.string.error_session_expired, Snackbar.LENGTH_LONG).show()
                 }
             }
+        }
+    }
+
+    /** Switch bottom-bar tab (keeps the tab's own back stack behaviour). */
+    fun selectTab(destinationId: Int) {
+        binding.bottomNav.selectedItemId = destinationId
+    }
+
+    /** Opens the add-medicine flow (FAB, empty states). */
+    fun openAddMedicine() {
+        if (navController.currentDestination?.id in topLevelDestinations) {
+            navController.navigate(R.id.add_medicine_graph)
         }
     }
 

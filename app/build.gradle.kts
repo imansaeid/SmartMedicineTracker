@@ -33,6 +33,8 @@ android {
     }
 
     compileOptions {
+        // java.time (dates and times) on Android 7+
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
@@ -57,6 +59,9 @@ dependencies {
     // Navigation (single-activity app)
     implementation("androidx.navigation:navigation-fragment-ktx:2.7.7")
     implementation("androidx.navigation:navigation-ui-ktx:2.7.7")
+
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
 
     // Lifecycle / MVVM
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")

@@ -5,6 +5,8 @@ import com.medicineapp.data.local.AppPrefs
 import com.medicineapp.data.local.SessionManager
 import com.medicineapp.data.network.NetworkModule
 import com.medicineapp.data.repository.AuthRepository
+import com.medicineapp.data.repository.DoseRepository
+import com.medicineapp.data.repository.MedicineRepository
 import com.medicineapp.data.repository.HealthRepository
 
 /**
@@ -18,4 +20,6 @@ class AppGraph(context: Context) {
 
     val authRepository by lazy { AuthRepository(network, session) }
     val healthRepository by lazy { HealthRepository(network) }
+    val medicineRepository by lazy { MedicineRepository(network) }
+    val doseRepository by lazy { DoseRepository(network) }
 }

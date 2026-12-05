@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/space_sm"
+    android:drawablePadding="@dimen/space_sm"
+    android:textAppearance="@style/TextAppearance.MediTrack.Body"
+    app:drawableStartCompat="@drawable/ic_check"
+    app:drawableTint="@color/primary" />

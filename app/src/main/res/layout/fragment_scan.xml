@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no" />
+
+    <ImageView
+        android:id="@+id/still"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <!-- Aiming frame -->
+    <View
+        android:id="@+id/frame"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="32dp"
+        android:layout_marginBottom="120dp"
+        android:background="@drawable/bg_scan_frame" />
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/screen_padding">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnClose"
+            style="@style/Widget.MediTrack.IconButton"
+            android:backgroundTint="#66000000"
+            android:contentDescription="@string/action_close"
+            app:icon="@drawable/ic_close"
+            app:iconTint="@color/white"
+            app:strokeWidth="0dp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_md"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:text="@string/scan_title"
+            android:textAppearance="@style/TextAppearance.MediTrack.TitleSmall"
+            android:textColor="@color/white" />
+    </LinearLayout>
+
+    <!-- Bottom panel: capture controls or AI progress/result -->
+    <LinearLayout
+        android:id="@+id/panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:animateLayoutChanges="true"
+        android:background="@drawable/bg_scan_panel"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingTop="@dimen/space_lg"
+        android:paddingBottom="@dimen/space_lg">
+
+        <!-- Capture -->
+        <LinearLayout
+            android:id="@+id/captureGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:gravity="center"
+                android:text="@string/scan_hint"
+                android:textAppearance="@style/TextAppearance.MediTrack.BodySecondary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGallery"
+                    style="@style/Widget.MediTrack.IconButton"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:contentDescription="@string/scan_gallery"
+                    app:icon="@drawable/ic_image" />
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/btnCapture"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_xl"
+                    android:contentDescription="@string/scan_capture"
+                    android:src="@drawable/ic_camera"
+                    app:backgroundTint="@color/primary"
+                    app:fabCustomSize="76dp"
+                    app:maxImageSize="32dp"
+                    app:tint="@color/on_primary" />
+
+                <Space
+                    android:layout_width="52dp"
+                    android:layout_height="52dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Working -->
+        <LinearLayout
+            android:id="@+id/workingGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="@dimen/space_md"
+            android:visibility="gone">
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:indeterminate="true"
+                app:indicatorColor="@color/primary"
+                app:indicatorSize="28dp" />
+
+            <TextView
+                android:id="@+id/workingText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_md"
+                android:layout_weight="1"
+                android:accessibilityLiveRegion="polite"
+                android:textAppearance="@style/TextAppearance.MediTrack.TitleSmall" />
+        </LinearLayout>
+
+        <!-- AI result card -->
+        <LinearLayout
+            android:id="@+id/resultGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Widget.MediTrack.StatusPill"
+                    android:backgroundTint="@color/primary_container"
+                    android:drawablePadding="4dp"
+                    android:text="@string/scan_ai_result"
+                    android:textColor="@color/on_primary_container"
+                    app:drawableStartCompat="@drawable/ic_sparkle"
+                    app:drawableTint="@color/on_primary_container" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/confidence"
+                    style="@style/Widget.MediTrack.StatusPill" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/resultName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:textAppearance="@style/TextAppearance.MediTrack.Headline" />
+
+            <TextView
+                android:id="@+id/resultIngredient"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAppearance="@style/TextAppearance.MediTrack.BodySecondary" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:drawablePadding="@dimen/space_sm"
+                android:text="@string/scan_disclaimer"
+                android:textAppearance="@style/TextAppearance.MediTrack.BodySmall"
+                app:drawableStartCompat="@drawable/ic_info"
+                app:drawableTint="@color/text_tertiary" />
+
+            <include
+                android:id="@+id/btnUse"
+                layout="@layout/view_loading_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg" />
+        </LinearLayout>
+
+        <!-- Error -->
+        <include
+            android:id="@+id/error"
+            layout="@layout/view_error_banner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAgain"
+            style="@style/Widget.MediTrack.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:text="@string/scan_again"
+            android:visibility="gone"
+            app:icon="@drawable/ic_scan"
+            app:iconGravity="textStart" />
+    </LinearLayout>
+</FrameLayout>

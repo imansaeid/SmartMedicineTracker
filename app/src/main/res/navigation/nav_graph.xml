@@ -76,7 +76,64 @@
     <fragment
         android:id="@+id/medicinesFragment"
         android:name="com.medicineapp.ui.medicines.MedicinesFragment"
-        android:label="@string/nav_medicines" />
+        android:label="@string/nav_medicines">
+        <action
+            android:id="@+id/toMedicineDetail"
+            app:destination="@id/medicineDetailFragment"
+            app:enterAnim="@anim/slide_in_end"
+            app:exitAnim="@anim/slide_out_start"
+            app:popEnterAnim="@anim/slide_in_start"
+            app:popExitAnim="@anim/slide_out_end" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/medicineDetailFragment"
+        android:name="com.medicineapp.ui.medicines.MedicineDetailFragment">
+        <argument
+            android:name="medicineId"
+            app:argType="integer" />
+    </fragment>
+
+    <!-- Add medicine flow: wizard → (scan) → (safety warning). One shared ViewModel. -->
+    <navigation
+        android:id="@+id/add_medicine_graph"
+        app:startDestination="@id/addMedicineFragment">
+
+        <fragment
+            android:id="@+id/addMedicineFragment"
+            android:name="com.medicineapp.ui.add.AddMedicineFragment">
+            <action
+                android:id="@+id/toInteractionWarning"
+                app:destination="@id/interactionWarningFragment"
+                app:enterAnim="@anim/fade_in"
+                app:exitAnim="@anim/fade_out"
+                app:popEnterAnim="@anim/fade_in"
+                app:popExitAnim="@anim/fade_out" />
+            <action
+                android:id="@+id/toScan"
+                app:destination="@id/scanFragment"
+                app:enterAnim="@anim/fade_in"
+                app:exitAnim="@anim/fade_out"
+                app:popEnterAnim="@anim/fade_in"
+                app:popExitAnim="@anim/fade_out" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/interactionWarningFragment"
+            android:name="com.medicineapp.ui.add.InteractionWarningFragment">
+            <action
+                android:id="@+id/toInteractionWarningAgain"
+                app:destination="@id/interactionWarningFragment"
+                app:enterAnim="@anim/fade_in"
+                app:exitAnim="@anim/fade_out"
+                app:popUpTo="@id/interactionWarningFragment"
+                app:popUpToInclusive="true" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/scanFragment"
+            android:name="com.medicineapp.ui.add.ScanFragment" />
+    </navigation>
 
     <fragment
         android:id="@+id/historyFragment"

@@ -135,4 +135,196 @@
     <string name="logout">Sign out</string>
     <string name="logout_confirm_title">Sign out?</string>
     <string name="logout_confirm_message">Your reminders on this phone will stop until you sign in again.</string>
+
+    <!-- Dose instructions -->
+    <string name="instruction_none">No special instruction</string>
+    <string name="instruction_before_meal">Before meal</string>
+    <string name="instruction_after_meal">After meal</string>
+    <string name="instruction_with_meal">With meal</string>
+    <string name="instruction_empty_stomach">On an empty stomach</string>
+    <string name="instruction_before_sleep">Before sleep</string>
+
+    <!-- Home -->
+    <string name="greeting_morning">Good morning, %1$s</string>
+    <string name="greeting_afternoon">Good afternoon, %1$s</string>
+    <string name="greeting_evening">Good evening, %1$s</string>
+    <string name="home_progress_title">Today\'s progress</string>
+    <string name="home_doses_label">doses</string>
+    <string name="home_progress_a11y">%1$d of %2$d doses taken today</string>
+    <plurals name="home_doses_left">
+        <item quantity="one">%d dose left today.</item>
+        <item quantity="other">%d doses left today.</item>
+    </plurals>
+    <plurals name="home_streak">
+        <item quantity="one">%d-day streak</item>
+        <item quantity="other">%d-day streak</item>
+    </plurals>
+    <string name="home_all_taken">Every dose is logged. Well done!</string>
+    <string name="home_no_doses_today">Nothing planned for today.</string>
+    <string name="safety_active">Safety profile active</string>
+    <string name="safety_limited">Safety checks limited</string>
+    <string name="home_next_dose">Next dose · %1$s</string>
+    <string name="home_late_dose">Late dose · %1$s</string>
+    <string name="time_in">in %1$s</string>
+    <string name="time_late">%1$s late</string>
+    <string name="time_now">now</string>
+    <string name="duration_min">%1$d min</string>
+    <string name="duration_hours">%1$d h %2$d min</string>
+    <string name="dose_taken">Taken</string>
+    <string name="dose_not_taken">Not taken</string>
+    <string name="status_taken">Taken</string>
+    <string name="status_missed">Missed</string>
+    <string name="status_late">Late</string>
+    <string name="status_upcoming">Upcoming</string>
+    <string name="home_today">Today</string>
+    <string name="home_calendar">Calendar</string>
+    <string name="home_empty_title">Add your first medicine</string>
+    <string name="home_empty_desc">Add a medicine and the times you take it. Your daily plan will appear here.</string>
+    <string name="home_all_done_title">All done for today</string>
+    <string name="home_all_done_desc">You\'ve answered every dose. See you tomorrow.</string>
+    <plurals name="home_interactions">
+        <item quantity="one">%d interaction between your medicines</item>
+        <item quantity="other">%d interactions between your medicines</item>
+    </plurals>
+    <string name="home_interactions_action">Review</string>
+    <string name="dose_logged_taken">Logged as taken</string>
+    <string name="dose_logged_missed">Marked as not taken</string>
+    <string name="dose_sheet_question">Did you take this dose?</string>
+    <string name="dose_scheduled_for">Scheduled for %1$s</string>
+    <string name="profile_a11y">Open profile</string>
+
+    <!-- Medicines list -->
+    <string name="medicines_title">My medicines</string>
+    <string name="medicines_filter_active">Active</string>
+    <string name="medicines_filter_completed">Completed</string>
+    <string name="medicines_search_hint">Search my medicines</string>
+    <string name="medicines_empty_title">No medicines yet</string>
+    <string name="medicines_empty_desc">Tap Add medicine to search the catalog or scan a box.</string>
+    <string name="medicines_completed_empty">No finished courses yet.</string>
+    <string name="type_permanent">Permanent</string>
+    <string name="type_temporary">Course</string>
+    <string name="course_completed">Course completed</string>
+    <plurals name="course_days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <plurals name="times_per_day">
+        <item quantity="one">Once a day</item>
+        <item quantity="other">%d times a day</item>
+    </plurals>
+    <string name="no_times_set">No reminder times</string>
+
+    <!-- Medicine details -->
+    <string name="detail_schedule">Schedule</string>
+    <string name="detail_course">Course</string>
+    <string name="detail_dosage">Dosage</string>
+    <string name="detail_form">Form</string>
+    <string name="detail_strength">Strength</string>
+    <string name="detail_started">Started</string>
+    <string name="detail_ends">Ends</string>
+    <string name="detail_no_end">No end date</string>
+    <string name="detail_last7">Last 7 days</string>
+    <string name="detail_adherence">%1$d of %2$d doses taken</string>
+    <string name="detail_no_history">No doses logged yet.</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="delete_confirm_title">Delete %1$s?</string>
+    <string name="delete_confirm_message">Its reminders and schedule will be removed. Your dose history stays in your records.</string>
+    <string name="medicine_deleted">Medicine deleted</string>
+    <string name="medicine_updated">Changes saved</string>
+    <string name="edit_title">Edit medicine</string>
+    <string name="edit_times_note">To change reminder times, delete the medicine and add it again.</string>
+
+    <!-- Add medicine wizard -->
+    <string name="add_title">Add medicine</string>
+    <string name="add_step_find">Find your medicine</string>
+    <string name="add_step_find_desc">Search by name or scan the box.</string>
+    <string name="add_search_hint">Medicine name, e.g. Parol</string>
+    <string name="add_scan_button">Scan the box</string>
+    <string name="add_scan_desc">AI reads the name from the package</string>
+    <string name="add_search_empty">No medicine found for “%1$s”. Try another spelling or scan the box.</string>
+    <string name="add_search_min">Type at least 2 letters</string>
+    <string name="add_selected">Selected</string>
+    <string name="add_change">Change</string>
+    <string name="add_step_how">How do you take it?</string>
+    <string name="add_step_how_desc">This helps us plan your reminders.</string>
+    <string name="field_dosage">Dose per time</string>
+    <string name="field_dosage_hint">e.g. 1 tablet, 5 ml</string>
+    <string name="dosage_one_tablet">1 tablet</string>
+    <string name="dosage_two_tablets">2 tablets</string>
+    <string name="dosage_half_tablet">½ tablet</string>
+    <string name="dosage_5ml">5 ml</string>
+    <string name="field_type">Type</string>
+    <string name="type_permanent_desc">No end date, for chronic conditions</string>
+    <string name="type_temporary_desc">A fixed number of days</string>
+    <string name="field_duration">Duration</string>
+    <string name="duration_days">%1$d days</string>
+    <string name="duration_custom">Custom</string>
+    <string name="field_custom_days">Number of days</string>
+    <string name="field_start_date">Start date</string>
+    <string name="course_ends_on">Last day: %1$s</string>
+    <string name="add_step_when">When do you take it?</string>
+    <string name="add_step_when_desc">We\'ll remind you at these times.</string>
+    <string name="field_frequency">Times a day</string>
+    <string name="frequency_x">%1$d×</string>
+    <string name="dose_n">Dose %1$d</string>
+    <string name="field_time">Time</string>
+    <string name="field_instruction">Instruction</string>
+    <string name="add_save">Add medicine</string>
+    <string name="add_saving">Checking safety…</string>
+    <string name="add_success">%1$s added. Reminders are on.</string>
+    <string name="add_success_warning">%1$s added with a safety note.</string>
+    <string name="error_select_medicine">Choose a medicine first</string>
+    <string name="error_days">Enter 1–365 days</string>
+    <string name="error_duplicate_time">Two doses can\'t share the same time</string>
+    <string name="schedule_failed">The medicine was added, but some reminder times could not be saved.</string>
+
+    <!-- Interaction / allergy warning -->
+    <string name="warn_title_high">Check before you add</string>
+    <string name="warn_title_medium">Use with care</string>
+    <string name="warn_title_low">Minor interaction</string>
+    <string name="warn_title_allergy">Possible allergy</string>
+    <string name="severity_high">High risk interaction</string>
+    <string name="severity_medium">Medium risk interaction</string>
+    <string name="severity_low">Low risk interaction</string>
+    <string name="severity_allergy">Allergy warning</string>
+    <string name="warn_adding">Adding</string>
+    <string name="warn_you_take">You take</string>
+    <string name="warn_your_allergy">Your allergy</string>
+    <string name="warn_existing_unknown">One of your medicines</string>
+    <string name="warn_allergy_desc">%1$s may contain %2$s, which you listed as an allergy.</string>
+    <string name="warn_generic_desc">These medicines can affect each other.</string>
+    <string name="warn_source">Source: DDInter interaction database</string>
+    <string name="warn_what_to_do">What you can do</string>
+    <string name="warn_step1">Ask your doctor or pharmacist before taking both.</string>
+    <string name="warn_step2">If your doctor prescribed both, you can still add it. We\'ll keep reminding you.</string>
+    <string name="warn_step3_high">Watch for unusual side effects and get help if you feel unwell.</string>
+    <string name="warn_step_allergy">If you\'ve had a reaction to this before, don\'t take it without medical advice.</string>
+    <string name="warn_confirm">My doctor knows and I want to add it.</string>
+    <string name="warn_dont_add">Don\'t add</string>
+    <string name="warn_add_anyway">Add anyway</string>
+    <string name="warn_added_title">Added, with a safety note</string>
+    <string name="warn_ok">Got it</string>
+
+    <!-- Phase 4-6 extras -->
+    <string name="error_end_before_start">The end date can\'t be before the start date</string>
+    <string name="warn_server_blocked">The server still blocks this combination. Please talk to your doctor or pharmacist.</string>
+    <string name="scan_title">Scan the medicine box</string>
+    <string name="scan_hint">Fit the medicine name on the box inside the frame, then tap the button.</string>
+    <string name="scan_capture">Take photo</string>
+    <string name="scan_gallery">Choose a photo</string>
+    <string name="scan_reading">Reading the text…</string>
+    <string name="scan_identifying">AI is identifying the medicine…</string>
+    <string name="scan_ai_result">AI result</string>
+    <string name="scan_ingredient">Active ingredient: %1$s</string>
+    <string name="scan_conf_high">High confidence</string>
+    <string name="scan_conf_medium">Medium confidence</string>
+    <string name="scan_conf_low">Low confidence</string>
+    <string name="scan_use">Use this medicine</string>
+    <string name="scan_again">Scan again</string>
+    <string name="scan_no_text">No text found. Hold the box closer, in good light.</string>
+    <string name="scan_not_found">AI couldn\'t identify a medicine. Try again or search by name.</string>
+    <string name="scan_permission">Camera access is needed to scan. You can still choose a photo or search by name.</string>
+    <string name="scan_open_settings">Settings</string>
+    <string name="scan_disclaimer">AI can make mistakes. Check that the name matches your box.</string>
 </resources>
