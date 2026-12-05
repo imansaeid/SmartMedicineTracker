@@ -1,48 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:gravity="center"
-    android:padding="32dp">
+    android:paddingHorizontal="@dimen/screen_padding">
 
-    <!-- Illustration box -->
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Illustration: big tinted tile + icon + a small floating card -->
     <FrameLayout
-        android:layout_width="220dp"
-        android:layout_height="220dp"
-        android:background="@drawable/bg_onboard_circle"
-        android:layout_marginBottom="48dp">
+        android:layout_width="260dp"
+        android:layout_height="260dp"
+        android:importantForAccessibility="noHideDescendants">
 
-        <TextView
-            android:id="@+id/tvEmoji"
+        <View
+            android:layout_width="220dp"
+            android:layout_height="220dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_illustration" />
+
+        <ImageView
+            android:id="@+id/icon"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center"
+            app:tint="@color/primary" />
+
+        <LinearLayout
+            android:id="@+id/floatingCard"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="💊"
-            android:textSize="80sp" />
+            android:layout_gravity="bottom|end"
+            android:background="@drawable/bg_card"
+            android:elevation="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp">
+
+            <ImageView
+                android:id="@+id/cardIcon"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_icon_tile"
+                android:padding="5dp"
+                app:tint="@color/success_fg" />
+
+            <TextView
+                android:id="@+id/cardText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:textAppearance="@style/TextAppearance.MediTrack.Label"
+                android:textColor="@color/text_primary" />
+        </LinearLayout>
     </FrameLayout>
 
-    <!-- Title -->
     <TextView
-        android:id="@+id/tvTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Track Your Medicines"
-        android:textColor="#1E1B4B"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:layout_marginBottom="16dp" />
-
-    <!-- Description -->
-    <TextView
-        android:id="@+id/tvDescription"
+        android:id="@+id/title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Keep all your medicines organized in one place. Never miss a dose again."
-        android:textColor="#6B7280"
-        android:textSize="16sp"
+        android:layout_marginTop="@dimen/space_xxl"
         android:gravity="center"
-        android:lineSpacingMultiplier="1.5" />
+        android:textAppearance="@style/TextAppearance.MediTrack.Headline" />
 
+    <TextView
+        android:id="@+id/description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_sm"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.MediTrack.BodySecondary" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.6" />
 </LinearLayout>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tagline">İlaçlarınız güvende ve zamanında</string>
+
+    <string name="action_continue">Devam et</string>
+    <string name="action_back">Geri</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_skip">Atla</string>
+    <string name="action_next">İleri</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_retry">Tekrar dene</string>
+    <string name="action_add">Ekle</string>
+    <string name="action_done">Tamam</string>
+    <string name="optional">İsteğe bağlı</string>
+    <string name="loading">Yükleniyor…</string>
+    <string name="error_network">Sunucuya ulaşılamıyor. Bağlantınızı veya Ayarlar\'daki sunucu adresini kontrol edin.</string>
+    <string name="error_generic">Bir şeyler ters gitti. Lütfen tekrar deneyin.</string>
+    <string name="error_session_expired">Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.</string>
+    <string name="coming_next">Bu ekran yeniden tasarlanıyor.</string>
+
+    <string name="nav_home">Ana sayfa</string>
+    <string name="nav_medicines">İlaçlar</string>
+    <string name="nav_history">Geçmiş</string>
+    <string name="nav_profile">Profil</string>
+    <string name="nav_add_medicine">İlaç ekle</string>
+
+    <string name="onboard1_title">Tüm ilaçlarınız tek bir yerde</string>
+    <string name="onboard1_desc">Ne aldığınızı, ne zaman ve nasıl aldığınızı ekleyin. MediTrack günlük planınızı hazırlar.</string>
+    <string name="onboard2_title">Her yeni ilaçtan önce güvenlik kontrolü</string>
+    <string name="onboard2_desc">Etken maddeleri kullandığınız ilaçlarla, alerjilerinizle ve hastalıklarınızla karşılaştırırız.</string>
+    <string name="onboard3_title">Yanıtlayabileceğiniz hatırlatmalar</string>
+    <string name="onboard3_desc">Bir dozu kilit ekranında bile doğrudan bildirimden alındı veya alınmadı olarak işaretleyin.</string>
+    <string name="onboard_card1">Metformin · 08:00</string>
+    <string name="onboard_card2">Etkileşim bulunamadı</string>
+    <string name="onboard_card3">Alındı olarak kaydedildi</string>
+    <string name="onboard_get_started">Başlayalım</string>
+    <string name="onboard_have_account">Zaten hesabım var</string>
+    <string name="onboard_page">Sayfa %1$d / %2$d</string>
+
+    <string name="login_title">Tekrar hoş geldiniz</string>
+    <string name="login_subtitle">Bugünkü planınızı görmek için giriş yapın.</string>
+    <string name="field_email">E-posta</string>
+    <string name="field_password">Şifre</string>
+    <string name="field_confirm_password">Şifreyi onayla</string>
+    <string name="field_full_name">Ad soyad</string>
+    <string name="field_phone">Telefon numarası</string>
+    <string name="login_button">Giriş yap</string>
+    <string name="login_no_account">MediTrack\'te yeni misiniz?</string>
+    <string name="login_create_account">Hesap oluştur</string>
+    <string name="login_failed">E-posta veya şifre hatalı.</string>
+    <string name="server_settings">Sunucu ayarları</string>
+
+    <string name="error_required">Bu alan zorunludur</string>
+    <string name="error_email">Geçerli bir e-posta adresi girin</string>
+    <string name="error_password_short">En az 8 karakter kullanın</string>
+    <string name="error_password_match">Şifreler eşleşmiyor</string>
+    <string name="error_phone">Geçerli bir telefon numarası girin</string>
+    <string name="error_birth_year">Doğum yılınızı seçin</string>
+    <string name="error_gender">Bir seçenek belirleyin</string>
+
+    <string name="register_step">Adım %1$d / %2$d</string>
+    <string name="register_account_title">Hesabınızı oluşturun</string>
+    <string name="register_account_subtitle">Giriş yapmak için e-postanızı kullanacaksınız.</string>
+    <string name="register_about_title">Biraz sizden bahsedin</string>
+    <string name="register_about_subtitle">Yaş ve cinsiyet, size uygun ilaç uyarılarını açıklamamıza yardımcı olur.</string>
+    <string name="field_gender">Cinsiyet</string>
+    <string name="gender_female">Kadın</string>
+    <string name="gender_male">Erkek</string>
+    <string name="field_birth_year">Doğum yılı</string>
+    <string name="age_years">%1$d yaşında</string>
+    <string name="register_conditions_title">Kronik bir hastalığınız var mı?</string>
+    <string name="register_conditions_subtitle">Yeni ilaçları bunlara göre kontrol ederiz. Daha sonra profilinizden değiştirebilirsiniz.</string>
+    <string name="register_allergies_title">İlaç alerjiniz var mı?</string>
+    <string name="register_allergies_subtitle">Bir ilaç alerjiniz olan bir madde içeriyorsa, eklemeden önce sizi uyarırız.</string>
+    <string name="none_of_these">Hiçbiri</string>
+    <string name="add_other">Başka ekle</string>
+    <string name="add_other_condition_hint">Hastalık adı</string>
+    <string name="add_other_allergy_hint">İlaç veya madde</string>
+    <string name="safety_profile_switch">Güvenlik profilini etkinleştir</string>
+    <string name="safety_profile_switch_desc">Yeni ilaçları kontrol ederken hastalıklarımı ve alerjilerimi kullan.</string>
+    <string name="register_create">Hesap oluştur</string>
+    <string name="register_creating">Hesabınız oluşturuluyor…</string>
+    <string name="register_email_taken">Bu e-posta zaten kayıtlı. Giriş yapmayı deneyin.</string>
+    <string name="register_have_account">Zaten hesabınız var mı?</string>
+    <string name="register_sign_in">Giriş yap</string>
+    <string name="register_welcome">Hoş geldiniz, %1$s!</string>
+
+    <string name="condition_diabetes">Diyabet</string>
+    <string name="condition_hypertension">Yüksek tansiyon</string>
+    <string name="condition_heart_disease">Kalp hastalığı</string>
+    <string name="condition_asthma">Astım</string>
+    <string name="condition_copd">KOAH</string>
+    <string name="condition_kidney_disease">Böbrek hastalığı</string>
+    <string name="condition_liver_disease">Karaciğer hastalığı</string>
+    <string name="condition_thyroid">Tiroid hastalığı</string>
+    <string name="condition_high_cholesterol">Yüksek kolesterol</string>
+    <string name="condition_epilepsy">Epilepsi</string>
+    <string name="condition_stomach_ulcer">Mide ülseri</string>
+    <string name="condition_pregnancy">Hamilelik</string>
+
+    <string name="allergy_penicillin">Penisilin</string>
+    <string name="allergy_aspirin">Aspirin</string>
+    <string name="allergy_ibuprofen">İbuprofen</string>
+    <string name="allergy_sulfa">Sülfa ilaçları</string>
+    <string name="allergy_codeine">Kodein</string>
+    <string name="allergy_cephalosporin">Sefalosporinler</string>
+    <string name="allergy_lactose">Laktoz</string>
+    <string name="allergy_paracetamol">Parasetamol</string>
+
+    <string name="server_dialog_title">Sunucu adresi</string>
+    <string name="server_dialog_message">Ağınızdaki MediTrack sunucusunun adresi, örneğin http://192.168.1.45:8000/</string>
+    <string name="server_saved">Sunucu adresi kaydedildi</string>
+    <string name="error_url">http:// veya https:// ile başlayan bir adres girin</string>
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_theme">Görünüm</string>
+    <string name="theme_system">Cihazla aynı</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="logout">Çıkış yap</string>
+    <string name="logout_confirm_title">Çıkış yapılsın mı?</string>
+    <string name="logout_confirm_message">Tekrar giriş yapana kadar bu telefondaki hatırlatmalarınız durur.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MediTrack mark: two-tone capsule on a teal tile -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp" android:height="56dp"
+    android:viewportWidth="56" android:viewportHeight="56">
+    <path android:fillColor="@color/primary"
+        android:pathData="M16,0H40A16,16 0,0 1,56 16V40A16,16 0,0 1,40 56H16A16,16 0,0 1,0 40V16A16,16 0,0 1,16 0Z" />
+    <group android:translateX="10" android:translateY="10" android:scaleX="1.5" android:scaleY="1.5">
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M3.5,13.5L8.5,8.5L15.5,15.5L10.5,20.5A4.95,4.95 0,0 1,3.5 13.5Z" />
+        <path android:fillColor="#9FD8CE"
+            android:pathData="M8.5,8.5L13.5,3.5A4.95,4.95 0,0 1,20.5 10.5L15.5,15.5Z" />
+    </group>
+</vector>

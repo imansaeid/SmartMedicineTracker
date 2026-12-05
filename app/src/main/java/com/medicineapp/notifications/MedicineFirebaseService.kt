@@ -14,7 +14,7 @@ class MedicineFirebaseService : FirebaseMessagingService() {
         val body  = remoteMessage.notification?.body  ?: "Time to take your medicine 💊"
 
         val notification = NotificationCompat.Builder(this, "medicine_reminders")
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_HIGH)

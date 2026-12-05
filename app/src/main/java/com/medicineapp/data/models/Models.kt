@@ -1,7 +1,5 @@
 package com.medicineapp.data.models
 
-
-
 import com.google.gson.annotations.SerializedName
 
 // ─── Auth ────────────────────────────────────────────
@@ -18,14 +16,19 @@ data class LoginRequest(
 
 data class AuthResponse(
     val token: String?,
-    val user_id: Int?,
+    @SerializedName("user_id") val userId: Int?,
     val username: String?,
     val name: String?,
     val message: String?,
     val error: String?
 )
 
-// ─── Medicine Catalog ────────────────────────────────
+data class UpdateProfileRequest(
+    val name: String? = null,
+    val email: String? = null
+)
+
+// ─── Medicine catalog ────────────────────────────────
 data class Medicine(
     @SerializedName("catalog_id") val catalogId: Int,
     val name: String,
@@ -38,15 +41,24 @@ data class Medicine(
     @SerializedName("interaction_description") val interactionDescription: String?
 )
 
-// ─── User Medicine ───────────────────────────────────
+// ─── User medicine ───────────────────────────────────
 data class AddMedicineRequest(
     val catalog: Int,
-    val user_id: Int,
     val dosage: String?,
     val instructions: String?,
-    val start_date: String,
-    val end_date: String?,
-    val duration_type: String?
+    @SerializedName("start_date") val startDate: String,
+    @SerializedName("end_date") val endDate: String?,
+    @SerializedName("duration_type") val durationType: String?,
+    /** true = the user saw the warning and chose "Add anyway" */
+    val confirmed: Boolean = false
+)
+
+data class UpdateMedicineRequest(
+    val dosage: String? = null,
+    val instructions: String? = null,
+    @SerializedName("start_date") val startDate: String? = null,
+    @SerializedName("end_date") val endDate: String? = null,
+    @SerializedName("duration_type") val durationType: String? = null
 )
 
 data class UserMedicine(
@@ -58,27 +70,38 @@ data class UserMedicine(
     @SerializedName("start_date") val startDate: String,
     @SerializedName("end_date") val endDate: String?,
     @SerializedName("duration_type") val durationType: String?,
-    // read-only fields from serializer
     @SerializedName("medicine_name") val medicineName: String?,
     @SerializedName("medicine_form") val medicineForm: String?,
     @SerializedName("medicine_strength") val medicineStrength: String?
 )
 
+/**
+ * Answer of POST medicines/add/.
+ * 201 → allowed = true (warning/severity/allergy filled when there is a non-blocking risk)
+ * 409 → allowed = false, requiresConfirmation = true (High interaction or allergy)
+ */
 data class AddMedicineResponse(
     val allowed: Boolean?,
+    @SerializedName("requires_confirmation") val requiresConfirmation: Boolean?,
+    val reason: String?,
     val message: String?,
     val error: String?,
     val warning: Boolean?,
-    val severity: String?,      // "Low", "Medium", "High"
+    val severity: String?,
     val description: String?,
+    val allergy: String?,
     val data: UserMedicine?
 )
 
-// ─── Interaction ─────────────────────────────────────
+// ─── Interactions ────────────────────────────────────
 data class InteractionResponse(
     @SerializedName("has_conflict") val hasConflict: Boolean,
     val severity: String?,
     val description: String?
+)
+
+data class InteractionCountResponse(
+    @SerializedName("interaction_count") val interactionCount: Int
 )
 
 // ─── Schedule ────────────────────────────────────────
@@ -99,11 +122,18 @@ data class MedicineSchedule(
     val enabled: Boolean
 )
 
-// ─── Dose Log ────────────────────────────────────────
+// ─── Doses ───────────────────────────────────────────
 data class MarkDoseRequest(
-    val medicine_id: Int,
-    val scheduled_time: String,
+    @SerializedName("medicine_id") val medicineId: Int,
+    @SerializedName("scheduled_time") val scheduledTime: String,
     val taken: Boolean = true
+)
+
+data class MarkDoseResponse(
+    val message: String?,
+    @SerializedName("log_id") val logId: Int?,
+    val taken: Boolean?,
+    val error: String?
 )
 
 data class DoseLog(
@@ -115,10 +145,68 @@ data class DoseLog(
     @SerializedName("taken_at") val takenAt: String?
 )
 
-// ─── Device Token ────────────────────────────────────
+/** One day of GET doses/summary/?month=YYYY-MM (status: "green" | "red") */
+data class DoseDaySummary(
+    val date: String,
+    val taken: Int,
+    @SerializedName("not_taken") val notTaken: Int,
+    val status: String
+)
+
+// ─── Health profile ──────────────────────────────────
+data class ChronicDisease(
+    @SerializedName("disease_id") val diseaseId: Int,
+    @SerializedName("disease_name") val diseaseName: String
+)
+
+data class SaveDiseasesRequest(val diseases: List<String>)
+
+data class SaveDiseasesResponse(
+    val message: String?,
+    val diseases: List<ChronicDisease>?
+)
+
+data class DrugAllergy(
+    @SerializedName("allergy_id") val allergyId: Int,
+    @SerializedName("allergy_name") val allergyName: String
+)
+
+data class SaveAllergiesRequest(val allergies: List<String>)
+
+data class SaveAllergiesResponse(
+    val message: String?,
+    val allergies: List<DrugAllergy>?
+)
+
+data class SafetyProfile(val active: Boolean)
+
+// ─── AI (Gemini) ─────────────────────────────────────
+data class IdentifyRequest(@SerializedName("scanned_text") val scannedText: String)
+
+data class IdentifyResponse(
+    val standardName: String?,
+    val activeIngredient: String?,
+    val confidence: String?
+)
+
+data class AiSaveRequest(
+    val name: String,
+    @SerializedName("active_ingredient") val activeIngredient: String,
+    val strength: String? = null,
+    val form: String? = null,
+    val description: String? = null
+)
+
+data class AiSaveResponse(
+    @SerializedName("catalog_id") val catalogId: Int,
+    val name: String,
+    val created: Boolean
+)
+
+// ─── Misc ────────────────────────────────────────────
 data class DeviceTokenRequest(
     val token: String,
-    val device_type: String = "android"
+    @SerializedName("device_type") val deviceType: String = "android"
 )
 
 data class GenericResponse(

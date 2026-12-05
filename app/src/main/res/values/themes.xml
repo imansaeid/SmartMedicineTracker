@@ -1,10 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MediTrack" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">#1A237E</item>
-        <item name="colorPrimaryVariant">#0D1B6E</item>
-        <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorSecondary">#42A5F5</item>
-        <item name="colorOnSecondary">#FFFFFF</item>
-        <item name="android:windowBackground">#F0F4FF</item>
+
+    <style name="Base.Theme.MediTrack" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Colour roles -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
+        <item name="colorSecondaryContainer">@color/primary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_primary_container</item>
+        <item name="colorError">@color/high_fg</item>
+        <item name="colorErrorContainer">@color/high_bg</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/divider</item>
+        <item name="android:windowBackground">@color/background</item>
+
+        <!-- Typography: Inter everywhere -->
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+
+        <!-- System bars -->
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+
+        <!-- Shapes -->
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MediTrack.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MediTrack.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MediTrack.Large</item>
+
+        <!-- Default component styles -->
+        <item name="materialButtonStyle">@style/Widget.MediTrack.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.MediTrack.Card</item>
+        <item name="textInputStyle">@style/Widget.MediTrack.TextInput</item>
+        <item name="chipStyle">@style/Widget.MediTrack.Chip</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.MediTrack.BottomSheet</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MediTrack.Dialog</item>
+        <item name="materialTimePickerTheme">@style/ThemeOverlay.MediTrack.TimePicker</item>
+    </style>
+
+    <style name="Theme.MediTrack" parent="Base.Theme.MediTrack">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27" xmlns:tools="http://schemas.android.com/tools">true</item>
+    </style>
+
+    <!-- Splash screen (androidx core-splashscreen) -->
+    <style name="Theme.MediTrack.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.MediTrack</item>
+    </style>
+
+    <style name="ThemeOverlay.MediTrack.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.MediTrack.BottomSheet</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+    </style>
+
+    <style name="Widget.MediTrack.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MediTrack.Sheet</item>
+    </style>
+
+    <style name="ThemeOverlay.MediTrack.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MediTrack.Large</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.MediTrack.Button.Text</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.MediTrack.Button.Text</item>
+    </style>
+
+    <style name="ThemeOverlay.MediTrack.TimePicker" parent="ThemeOverlay.Material3.MaterialTimePicker">
+        <item name="colorSurface">@color/surface</item>
     </style>
 </resources>

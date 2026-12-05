@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MediTrack design tokens — "Clinical Calm" (dark) -->
+<resources>
+    <color name="primary">#4FD1C0</color>
+    <color name="primary_pressed">#3BB8A8</color>
+    <color name="on_primary">#00201C</color>
+    <color name="primary_container">#12413B</color>
+    <color name="on_primary_container">#A7EFE4</color>
+    <color name="hero">#12413B</color>
+    <color name="on_hero">#FFFFFF</color>
+    <color name="on_hero_muted">#B9DCD6</color>
+    <color name="on_hero_accent">#7FE0CB</color>
+    <color name="hero_outline">#3F726B</color>
+
+    <color name="background">#0E1513</color>
+    <color name="surface">#17201E</color>
+    <color name="surface_variant">#1F2A27</color>
+    <color name="outline">#2C3835</color>
+    <color name="divider">#232E2B</color>
+    <color name="ring_track">#26322F</color>
+
+    <color name="text_primary">#E6EEEC</color>
+    <color name="text_secondary">#A7B4B1</color>
+    <color name="text_tertiary">#8E9A97</color>
+
+    <color name="success_bg">#123A33</color>
+    <color name="success_fg">#7FE0CB</color>
+    <color name="missed_bg">#3B2112</color>
+    <color name="missed_fg">#F7B98A</color>
+    <color name="low_bg">#15283F</color>
+    <color name="low_fg">#9CC3F0</color>
+    <color name="medium_bg">#3A2E10</color>
+    <color name="medium_fg">#F2CF7A</color>
+    <color name="high_bg">#3D1714</color>
+    <color name="high_fg">#FFB4AB</color>
+    <color name="high_border">#6B2620</color>
+</resources>
