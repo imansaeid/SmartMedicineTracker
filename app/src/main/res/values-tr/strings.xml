@@ -326,4 +326,19 @@
     <string name="notif_permission_message">MediTrack\'in doz saatlerinde size hatırlatma yapabilmesi için bildirim izni gerekiyor.</string>
     <string name="notif_permission_allow">İzin ver</string>
     <string name="notif_permission_later">Şimdi değil</string>
+
+    <!-- History -->
+    <string name="history_title">Geçmiş</string>
+    <string name="history_subtitle">Dozlarınız, gün gün</string>
+    <string name="stat_adherence">Uyum</string>
+    <string name="stat_taken">Alındı</string>
+    <string name="stat_missed">Kaçırıldı</string>
+    <string name="legend_all_taken">Hepsi alındı</string>
+    <string name="legend_missed">Doz kaçırıldı</string>
+    <string name="legend_partial">Devam ediyor</string>
+    <string name="history_day_empty">Bu gün için planlanmış doz yok.</string>
+    <string name="history_day_summary">%2$d dozdan %1$d tanesi alındı</string>
+    <string name="status_not_logged">Kaydedilmedi</string>
+    <string name="history_prev_month">Önceki ay</string>
+    <string name="history_next_month">Sonraki ay</string>
 </resources>

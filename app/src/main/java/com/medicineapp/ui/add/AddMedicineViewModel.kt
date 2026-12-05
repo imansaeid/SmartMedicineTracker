@@ -79,7 +79,6 @@ sealed interface AddEvent {
 
 class AddMedicineViewModel : ViewModel() {
     private val medicines = MediTrackApp.graph.medicineRepository
-    private val health = MediTrackApp.graph.healthRepository
 
     private val _state = MutableStateFlow(AddUiState())
     val state: StateFlow<AddUiState> = _state
@@ -87,15 +86,11 @@ class AddMedicineViewModel : ViewModel() {
     val events = _events.receiveAsFlow()
 
     private var searchJob: Job? = null
-    private var allergies: List<String> = emptyList()
     private var myMedicines: List<UserMedicine> = emptyList()
-    private var allergyAccepted = false
-    private var interactionAccepted = false
+    /** The warning the user already accepted with "Add anyway" (server checks allergies + interactions). */
+    private var acceptedKind: WarningKind? = null
 
     init {
-        viewModelScope.launch {
-            (health.getAllergies() as? ApiResult.Success)?.let { allergies = it.data }
-        }
         viewModelScope.launch {
             (medicines.myMedicines() as? ApiResult.Success)?.let { myMedicines = it.data }
         }
@@ -125,8 +120,7 @@ class AddMedicineViewModel : ViewModel() {
     }
 
     fun select(m: Medicine?) {
-        allergyAccepted = false
-        interactionAccepted = false
+        acceptedKind = null
         _state.update { it.copy(selected = m, errorRes = null, errorText = null) }
     }
 
@@ -185,30 +179,11 @@ class AddMedicineViewModel : ViewModel() {
     }
 
     // ── Save ─────────────────────────────────────────
-    private fun save() {
-        val s = _state.value
-        val med = s.selected ?: return
+    private fun save() = post(confirmed = acceptedKind != null)
 
-        // 1. Local allergy check (the server does not check allergies yet)
-        if (!allergyAccepted) {
-            val hit = allergyMatch(med)
-            if (hit != null) {
-                _state.update {
-                    it.copy(warning = SafetyWarning(WarningKind.ALLERGY, med.name, hit, null, blocking = true))
-                }
-                viewModelScope.launch { _events.send(AddEvent.ShowWarning) }
-                return
-            }
-        }
-        post(confirmed = interactionAccepted)
-    }
-
-    /** "Add anyway" on the warning screen. */
+    /** "Add anyway" on the warning screen: resend with confirmed = true. */
     fun acceptWarning() {
-        when (_state.value.warning?.kind) {
-            WarningKind.ALLERGY -> allergyAccepted = true
-            else -> interactionAccepted = true
-        }
+        acceptedKind = _state.value.warning?.kind
         _state.update { it.copy(errorRes = null, errorText = null) }
         save()
     }
@@ -239,7 +214,7 @@ class AddMedicineViewModel : ViewModel() {
                         blocked && !confirmed -> {
                             _state.update {
                                 it.copy(saving = false, warning = SafetyWarning(
-                                    kind = if (body?.allergy != null) WarningKind.ALLERGY else WarningKind.HIGH,
+                                    kind = if (body?.reason == "allergy" || body?.allergy != null) WarningKind.ALLERGY else WarningKind.HIGH,
                                     newName = med.name,
                                     otherName = body?.allergy ?: conflictingMedicine(med),
                                     description = body?.description,
@@ -286,10 +261,10 @@ class AddMedicineViewModel : ViewModel() {
         }
         val message = when {
             scheduleFailed -> ctx.getString(R.string.schedule_failed)
-            note != null || allergyAccepted || interactionAccepted -> ctx.getString(R.string.add_success_warning, med.name)
+            note != null || acceptedKind != null -> ctx.getString(R.string.add_success_warning, med.name)
             else -> ctx.getString(R.string.add_success, med.name)
         }
-        if (note != null && !interactionAccepted) {
+        if (note != null && note != acceptedKind) {
             // Added, but show the user a non-blocking safety note first
             _state.update {
                 it.copy(saving = false, warning = SafetyWarning(
@@ -307,14 +282,6 @@ class AddMedicineViewModel : ViewModel() {
     fun finishAfterNote() {
         viewModelScope.launch {
             _events.send(AddEvent.Finished(_state.value.pendingMessage ?: ""))
-        }
-    }
-
-    private fun allergyMatch(med: Medicine): String? {
-        val haystack = listOfNotNull(med.name, med.activeIngredient).joinToString(" ").lowercase()
-        return allergies.firstOrNull { a ->
-            val key = a.trim().lowercase()
-            key.length >= 3 && (key in haystack || haystack.split(Regex("[\\s,/+]+")).any { w -> w.length >= 3 && w in key })
         }
     }
 

@@ -346,4 +346,19 @@
     <string name="notif_permission_message">يحتاج MediTrack إذن الإشعارات ليذكّرك في أوقات جرعاتك.</string>
     <string name="notif_permission_allow">سماح</string>
     <string name="notif_permission_later">ليس الآن</string>
+
+    <!-- History -->
+    <string name="history_title">السجل</string>
+    <string name="history_subtitle">جرعاتك يومًا بيوم</string>
+    <string name="stat_adherence">الالتزام</string>
+    <string name="stat_taken">مأخوذة</string>
+    <string name="stat_missed">فائتة</string>
+    <string name="legend_all_taken">أُخذت كلها</string>
+    <string name="legend_missed">فاتت جرعة</string>
+    <string name="legend_partial">قيد التنفيذ</string>
+    <string name="history_day_empty">لا توجد جرعات مخططة في هذا اليوم.</string>
+    <string name="history_day_summary">أُخذت %1$d من %2$d جرعات</string>
+    <string name="status_not_logged">غير مسجّلة</string>
+    <string name="history_prev_month">الشهر السابق</string>
+    <string name="history_next_month">الشهر التالي</string>
 </resources>

@@ -346,4 +346,19 @@
     <string name="notif_permission_message">MediTrack needs notification permission to remind you at your dose times.</string>
     <string name="notif_permission_allow">Allow</string>
     <string name="notif_permission_later">Not now</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_subtitle">Your doses, day by day</string>
+    <string name="stat_adherence">Adherence</string>
+    <string name="stat_taken">Taken</string>
+    <string name="stat_missed">Missed</string>
+    <string name="legend_all_taken">All taken</string>
+    <string name="legend_missed">Missed a dose</string>
+    <string name="legend_partial">In progress</string>
+    <string name="history_day_empty">No doses planned on this day.</string>
+    <string name="history_day_summary">%1$d of %2$d doses taken</string>
+    <string name="status_not_logged">Not logged</string>
+    <string name="history_prev_month">Previous month</string>
+    <string name="history_next_month">Next month</string>
 </resources>
