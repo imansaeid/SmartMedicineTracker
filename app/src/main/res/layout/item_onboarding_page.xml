@@ -26,6 +26,7 @@
 
         <ImageView
             android:id="@+id/icon"
+            android:importantForAccessibility="no"
             android:layout_width="96dp"
             android:layout_height="96dp"
             android:layout_gravity="center"
@@ -45,6 +46,7 @@
 
             <ImageView
                 android:id="@+id/cardIcon"
+                android:importantForAccessibility="no"
                 android:layout_width="28dp"
                 android:layout_height="28dp"
                 android:background="@drawable/bg_icon_tile"

@@ -106,9 +106,9 @@ class AddMedicineFragment : Fragment() {
 
     // ── Step 2 ───────────────────────────────────────
     private fun setupHow() = with(binding.stepHow) {
-        chip7.text = getString(R.string.duration_days, 7)
-        chip14.text = getString(R.string.duration_days, 14)
-        chip30.text = getString(R.string.duration_days, 30)
+        chip7.text = resources.getQuantityString(R.plurals.duration_days, 7, 7)
+        chip14.text = resources.getQuantityString(R.plurals.duration_days, 14, 14)
+        chip30.text = resources.getQuantityString(R.plurals.duration_days, 30, 30)
         etDosage.setText(vm.state.value.dosage)
         etDosage.doAfterTextChanged { vm.setDosage(it?.toString().orEmpty()) }
         listOf(chipOne, chipTwo, chipHalf, chipMl).forEach { chip ->

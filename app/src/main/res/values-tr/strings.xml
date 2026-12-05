@@ -17,7 +17,6 @@
     <string name="error_network">Sunucuya ulaşılamıyor. Bağlantınızı veya Ayarlar\'daki sunucu adresini kontrol edin.</string>
     <string name="error_generic">Bir şeyler ters gitti. Lütfen tekrar deneyin.</string>
     <string name="error_session_expired">Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.</string>
-    <string name="coming_next">Bu ekran yeniden tasarlanıyor.</string>
 
     <string name="nav_home">Ana sayfa</string>
     <string name="nav_medicines">İlaçlar</string>
@@ -239,7 +238,10 @@
     <string name="type_permanent_desc">Bitiş tarihi yok, kronik hastalıklar için</string>
     <string name="type_temporary_desc">Belirli sayıda gün</string>
     <string name="field_duration">Süre</string>
-    <string name="duration_days">%1$d gün</string>
+    <plurals name="duration_days">
+        <item quantity="one">%d gün</item>
+        <item quantity="other">%d gün</item>
+    </plurals>
     <string name="duration_custom">Özel</string>
     <string name="field_custom_days">Gün sayısı</string>
     <string name="field_start_date">Başlangıç tarihi</string>

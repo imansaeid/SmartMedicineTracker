@@ -19,7 +19,6 @@
     <string name="error_network">Can\'t reach the server. Check your connection or the server address in Settings.</string>
     <string name="error_generic">Something went wrong. Please try again.</string>
     <string name="error_session_expired">Your session has expired. Please sign in again.</string>
-    <string name="coming_next">This screen is being rebuilt.</string>
 
     <!-- Navigation -->
     <string name="nav_home">Home</string>
@@ -258,7 +257,10 @@
     <string name="type_permanent_desc">No end date, for chronic conditions</string>
     <string name="type_temporary_desc">A fixed number of days</string>
     <string name="field_duration">Duration</string>
-    <string name="duration_days">%1$d days</string>
+    <plurals name="duration_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
     <string name="duration_custom">Custom</string>
     <string name="field_custom_days">Number of days</string>
     <string name="field_start_date">Start date</string>

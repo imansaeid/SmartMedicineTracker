@@ -17,7 +17,6 @@
     <string name="error_network">تعذّر الوصول إلى الخادم. تحقّق من الاتصال أو من عنوان الخادم في الإعدادات.</string>
     <string name="error_generic">حدث خطأ ما. حاول مرة أخرى.</string>
     <string name="error_session_expired">انتهت جلستك. سجّل الدخول مرة أخرى.</string>
-    <string name="coming_next">يُعاد تصميم هذه الشاشة.</string>
 
     <string name="nav_home">الرئيسية</string>
     <string name="nav_medicines">أدويتي</string>
@@ -259,7 +258,14 @@
     <string name="type_permanent_desc">بدون تاريخ انتهاء، للأمراض المزمنة</string>
     <string name="type_temporary_desc">لعدد محدد من الأيام</string>
     <string name="field_duration">المدة</string>
-    <string name="duration_days">%1$d يوم</string>
+    <plurals name="duration_days">
+        <item quantity="zero">%d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%d أيام</item>
+        <item quantity="many">%d يومًا</item>
+        <item quantity="other">%d يوم</item>
+    </plurals>
     <string name="duration_custom">مدة أخرى</string>
     <string name="field_custom_days">عدد الأيام</string>
     <string name="field_start_date">تاريخ البداية</string>
