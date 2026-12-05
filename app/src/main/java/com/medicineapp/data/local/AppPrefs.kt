@@ -21,7 +21,13 @@ class AppPrefs(context: Context) {
         get() = prefs.getInt(KEY_THEME, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
         set(value) = prefs.edit().putInt(KEY_THEME, value).apply()
 
+    /** Chosen app language ("en"/"tr"/"ar"), or null = phone language. Used by notifications. */
+    var language: String?
+        get() = prefs.getString(KEY_LANGUAGE, null)
+        set(value) = prefs.edit().putString(KEY_LANGUAGE, value).apply()
+
     companion object {
+        private const val KEY_LANGUAGE = "language"
         const val DEFAULT_SERVER_URL = "http://192.168.1.45:8000/"
         private const val KEY_ONBOARDING = "onboarding_seen"
         private const val KEY_SERVER_URL = "server_url"

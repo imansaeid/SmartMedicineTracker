@@ -67,5 +67,9 @@
         <receiver
             android:name=".notifications.ReminderReceiver"
             android:exported="false" />
+
+        <receiver
+            android:name=".notifications.DoseActionReceiver"
+            android:exported="false" />
     </application>
 </manifest>

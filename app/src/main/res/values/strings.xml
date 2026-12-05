@@ -327,4 +327,23 @@
     <string name="scan_permission">Camera access is needed to scan. You can still choose a photo or search by name.</string>
     <string name="scan_open_settings">Settings</string>
     <string name="scan_disclaimer">AI can make mistakes. Check that the name matches your box.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_reminders">Medicine reminders</string>
+    <string name="notif_channel_reminders_desc">Reminders at your dose times, with Taken / Not taken buttons</string>
+    <string name="notif_channel_updates">Dose updates</string>
+    <string name="notif_title">Time for %1$s</string>
+    <string name="notif_snooze">Snooze 10 min</string>
+    <string name="notif_undo">Undo</string>
+    <string name="notif_logged_taken">%1$s logged as taken</string>
+    <string name="notif_logged_missed">%1$s marked as not taken</string>
+    <string name="notif_snoozed">Snoozed until %1$s</string>
+    <string name="notif_missed_title">Missed: %1$s</string>
+    <string name="notif_missed_body">The %1$s dose wasn\'t marked within an hour, so it was logged as not taken.</string>
+    <string name="notif_took_it">I took it</string>
+    <string name="dose_saved_offline">Saved on your phone. It will sync when you\'re online.</string>
+    <string name="notif_permission_title">Turn on reminders?</string>
+    <string name="notif_permission_message">MediTrack needs notification permission to remind you at your dose times.</string>
+    <string name="notif_permission_allow">Allow</string>
+    <string name="notif_permission_later">Not now</string>
 </resources>

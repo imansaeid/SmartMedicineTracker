@@ -18,7 +18,20 @@ object LocaleHelper {
         return if (tag in supported) tag else "en"
     }
 
+    /** Context in the app language, for places outside activities (notifications, workers). */
+    fun localized(context: android.content.Context): android.content.Context {
+        val tag = com.medicineapp.MediTrackApp.graph.prefs.language
+            ?: AppCompatDelegate.getApplicationLocales().takeIf { !it.isEmpty }?.get(0)?.language
+            ?: return context
+        val config = android.content.res.Configuration(context.resources.configuration)
+        config.setLocale(java.util.Locale.forLanguageTag(tag))
+        return context.createConfigurationContext(config)
+    }
+
     fun set(language: String) {
+        com.medicineapp.MediTrackApp.graph.prefs.language = language
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(language))
+        // channel names are shown in system settings: rename them in the new language
+        com.medicineapp.notifications.ReminderNotifier.createChannels(com.medicineapp.MediTrackApp.instance)
     }
 }

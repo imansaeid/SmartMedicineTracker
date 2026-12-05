@@ -1,34 +1,26 @@
 package com.medicineapp.notifications
 
 import android.app.AlarmManager
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.util.Log
-import java.util.Calendar
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
 
+/**
+ * Local reminders with AlarmManager (they work without internet and survive reboots).
+ * One alarm per dose time; when it fires, [ReminderReceiver] shows the notification and sets tomorrow's alarm.
+ */
 object NotificationHelper {
 
     private const val TAG = "NotificationHelper"
     private const val PREFS_REMINDERS = "medicine_reminders"
+    private const val SNOOZE_OFFSET = 500_000
 
-    fun createChannel(context: Context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                "medicine_reminders",
-                "Medicine Reminders",
-                NotificationManager.IMPORTANCE_HIGH
-            ).apply {
-                description = "Daily reminders to take your medicines"
-                enableVibration(true)
-            }
-            (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
-                .createNotificationChannel(channel)
-        }
-    }
+    fun createChannel(context: Context) = ReminderNotifier.createChannels(context)
 
     fun scheduleReminder(
         context: Context,
@@ -38,129 +30,102 @@ object NotificationHelper {
         instruction: String,
         doseIndex: Int
     ) {
+        val r = Reminder(medicineId, doseIndex, medicineName, timeStr, instruction)
+        val time = r.localTime() ?: return
+        var at = LocalDate.now().atTime(time)
+        if (!at.isAfter(LocalDateTime.now())) at = at.plusDays(1)
+        setAlarm(context, r.copy(scheduledTime = at.format(Reminder.SERVER)), at, r.requestCode)
+        saveReminderData(context, r)
+    }
+
+    /** Called by the receiver after an alarm fired: same time tomorrow. */
+    fun scheduleNextDay(context: Context, r: Reminder) {
+        val time = r.localTime() ?: return
+        val at = LocalDate.now().plusDays(1).atTime(time)
+        setAlarm(context, r.copy(scheduledTime = at.format(Reminder.SERVER)), at, r.requestCode)
+    }
+
+    fun scheduleSnooze(context: Context, r: Reminder, minutes: Long) {
+        val at = LocalDateTime.now().plusMinutes(minutes)
+        setAlarm(context, r, at, r.requestCode + SNOOZE_OFFSET, snooze = true)
+    }
+
+    private fun setAlarm(context: Context, r: Reminder, at: LocalDateTime, requestCode: Int, snooze: Boolean = false) {
         try {
-            val parts  = timeStr.split(":")
-            val hour   = parts[0].toIntOrNull() ?: 8
-            val minute = parts[1].toIntOrNull() ?: 0
-
-            val cal = Calendar.getInstance().apply {
-                set(Calendar.HOUR_OF_DAY, hour)
-                set(Calendar.MINUTE, minute)
-                set(Calendar.SECOND, 0)
-                set(Calendar.MILLISECOND, 0)
-                if (before(Calendar.getInstance())) add(Calendar.DAY_OF_YEAR, 1)
-            }
-
-            val body = if (instruction.isNotEmpty() && instruction != "No Special Instruction")
-                "Time to take $medicineName ($instruction) 💊"
-            else
-                "Time to take $medicineName 💊"
-
-            val requestCode = medicineId * 10 + doseIndex
-
-            val intent = Intent(context, ReminderReceiver::class.java).apply {
-                putExtra("medicine_name", medicineName)
-                putExtra("message", body)
-                putExtra("medicine_id", medicineId)
-                putExtra("time_str", timeStr)
-                putExtra("dose_index", doseIndex)
-            }
-
-            val pendingIntent = PendingIntent.getBroadcast(
-                context, requestCode, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            val intent = r.putInto(Intent(context, ReminderReceiver::class.java)).putExtra(ReminderReceiver.EXTRA_SNOOZE, snooze)
+            val pending = PendingIntent.getBroadcast(
+                context, requestCode, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-
-            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-
+            val millis = at.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+            val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             when {
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-                    if (alarmManager.canScheduleExactAlarms()) {
-                        alarmManager.setExactAndAllowWhileIdle(
-                            AlarmManager.RTC_WAKEUP, cal.timeInMillis, pendingIntent
-                        )
-                    } else {
-                        alarmManager.setAndAllowWhileIdle(
-                            AlarmManager.RTC_WAKEUP, cal.timeInMillis, pendingIntent
-                        )
-                    }
-                }
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.M -> {
-                    alarmManager.setExactAndAllowWhileIdle(
-                        AlarmManager.RTC_WAKEUP, cal.timeInMillis, pendingIntent
-                    )
-                }
-                else -> {
-                    alarmManager.setExact(AlarmManager.RTC_WAKEUP, cal.timeInMillis, pendingIntent)
-                }
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarms.canScheduleExactAlarms() ->
+                    alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, pending)
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ->
+                    alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, pending)
+                else -> alarms.setExact(AlarmManager.RTC_WAKEUP, millis, pending)
             }
-
-            saveReminderData(context, requestCode, medicineId, medicineName, timeStr, instruction, doseIndex)
-            Log.d(TAG, "Scheduled: $medicineName at $timeStr")
-
+            Log.d(TAG, "Alarm for ${r.name} at $at (snooze=$snooze)")
         } catch (e: Exception) {
             Log.e(TAG, "Failed to schedule: ${e.message}")
         }
     }
 
     fun cancelReminder(context: Context, medicineId: Int, doseIndex: Int) {
-        val requestCode = medicineId * 10 + doseIndex
-        val intent = Intent(context, ReminderReceiver::class.java)
-        val pendingIntent = PendingIntent.getBroadcast(
-            context, requestCode, intent,
-            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
-        )
-        pendingIntent?.let {
-            (context.getSystemService(Context.ALARM_SERVICE) as AlarmManager).cancel(it)
+        val code = medicineId * 10 + doseIndex
+        val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        listOf(code, code + SNOOZE_OFFSET).forEach { rc ->
+            PendingIntent.getBroadcast(
+                context, rc, Intent(context, ReminderReceiver::class.java),
+                PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+            )?.let { alarms.cancel(it) }
         }
-        removeReminderData(context, requestCode)
+        androidx.core.app.NotificationManagerCompat.from(context).cancel(code)
+        removeReminderData(context, code)
     }
 
-    private fun saveReminderData(
-        context: Context, requestCode: Int, medicineId: Int,
-        medicineName: String, timeStr: String, instruction: String, doseIndex: Int
-    ) {
+    /** Removes every local alarm (used on logout). */
+    fun cancelAll(context: Context) {
         val prefs = context.getSharedPreferences(PREFS_REMINDERS, Context.MODE_PRIVATE)
+        activeCodes(context).forEach { code ->
+            cancelReminder(context, prefs.getInt("${code}_medicineId", code / 10), prefs.getInt("${code}_doseIndex", code % 10))
+        }
+        prefs.edit().clear().apply()
+    }
+
+    private fun activeCodes(context: Context): List<Int> =
+        context.getSharedPreferences(PREFS_REMINDERS, Context.MODE_PRIVATE)
+            .getString("active_codes", "").orEmpty().split(",").mapNotNull { it.toIntOrNull() }
+
+    private fun saveReminderData(context: Context, r: Reminder) {
+        val prefs = context.getSharedPreferences(PREFS_REMINDERS, Context.MODE_PRIVATE)
+        val code = r.requestCode
+        val codes = (activeCodes(context) + code).distinct()
         prefs.edit()
-            .putInt("${requestCode}_medicineId", medicineId)
-            .putString("${requestCode}_name", medicineName)
-            .putString("${requestCode}_time", timeStr)
-            .putString("${requestCode}_instruction", instruction)
-            .putInt("${requestCode}_doseIndex", doseIndex)
-            .putBoolean("${requestCode}_active", true)
+            .putInt("${code}_medicineId", r.medicineId)
+            .putString("${code}_name", r.name)
+            .putString("${code}_time", r.time)
+            .putString("${code}_instruction", r.instruction)
+            .putInt("${code}_doseIndex", r.doseIndex)
+            .putString("active_codes", codes.joinToString(","))
             .apply()
-
-        val existing = prefs.getString("active_codes", "") ?: ""
-        val codes = existing.split(",").filter { it.isNotEmpty() }.toMutableSet()
-        codes.add(requestCode.toString())
-        prefs.edit().putString("active_codes", codes.joinToString(",")).apply()
     }
 
-    private fun removeReminderData(context: Context, requestCode: Int) {
+    private fun removeReminderData(context: Context, code: Int) {
         val prefs = context.getSharedPreferences(PREFS_REMINDERS, Context.MODE_PRIVATE)
-        prefs.edit().remove("${requestCode}_active").apply()
-        val existing = prefs.getString("active_codes", "") ?: ""
-        val codes = existing.split(",").filter { it.isNotEmpty() && it != requestCode.toString() }
-        prefs.edit().putString("active_codes", codes.joinToString(",")).apply()
+        prefs.edit().putString("active_codes", activeCodes(context).filter { it != code }.joinToString(",")).apply()
     }
 
     fun rescheduleAllAfterBoot(context: Context) {
         val prefs = context.getSharedPreferences(PREFS_REMINDERS, Context.MODE_PRIVATE)
-        val codesStr = prefs.getString("active_codes", "") ?: ""
-        if (codesStr.isEmpty()) return
-
-        Log.d(TAG, "Rescheduling after boot...")
-        for (codeStr in codesStr.split(",").filter { it.isNotEmpty() }) {
-            val code = codeStr.toIntOrNull() ?: continue
-            if (prefs.getBoolean("${code}_active", false)) {
-                val medicineId  = prefs.getInt("${code}_medicineId", 0)
-                val name        = prefs.getString("${code}_name", "") ?: ""
-                val timeStr     = prefs.getString("${code}_time", "") ?: ""
-                val instruction = prefs.getString("${code}_instruction", "") ?: ""
-                val doseIndex   = prefs.getInt("${code}_doseIndex", 0)
-                if (medicineId > 0 && timeStr.isNotEmpty()) {
-                    scheduleReminder(context, medicineId, name, timeStr, instruction, doseIndex)
-                }
+        for (code in activeCodes(context)) {
+            val id = prefs.getInt("${code}_medicineId", 0)
+            val time = prefs.getString("${code}_time", "").orEmpty()
+            if (id > 0 && time.isNotEmpty()) {
+                scheduleReminder(
+                    context, id, prefs.getString("${code}_name", "").orEmpty(), time,
+                    prefs.getString("${code}_instruction", "").orEmpty(), prefs.getInt("${code}_doseIndex", 0)
+                )
             }
         }
     }

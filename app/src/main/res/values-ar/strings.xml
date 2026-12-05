@@ -327,4 +327,23 @@
     <string name="scan_permission">يلزم إذن الكاميرا للمسح. يمكنك اختيار صورة أو البحث بالاسم.</string>
     <string name="scan_open_settings">الإعدادات</string>
     <string name="scan_disclaimer">قد يخطئ الذكاء الاصطناعي. تأكد أن الاسم مطابق لعلبتك.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_reminders">تذكيرات الأدوية</string>
+    <string name="notif_channel_reminders_desc">تذكيرات في أوقات جرعاتك مع زرّي أخذتها / لم آخذها</string>
+    <string name="notif_channel_updates">تحديثات الجرعات</string>
+    <string name="notif_title">حان وقت %1$s</string>
+    <string name="notif_snooze">غفوة 10 دقائق</string>
+    <string name="notif_undo">تراجع</string>
+    <string name="notif_logged_taken">تم تسجيل %1$s كمأخوذ</string>
+    <string name="notif_logged_missed">تم تسجيل %1$s كغير مأخوذ</string>
+    <string name="notif_snoozed">تم التأجيل حتى %1$s</string>
+    <string name="notif_missed_title">فائتة: %1$s</string>
+    <string name="notif_missed_body">لم يتم تحديد جرعة %1$s خلال ساعة، فسُجّلت كغير مأخوذة.</string>
+    <string name="notif_took_it">أخذتها</string>
+    <string name="dose_saved_offline">تم الحفظ على هاتفك وستتم المزامنة عند الاتصال بالإنترنت.</string>
+    <string name="notif_permission_title">تفعيل التذكيرات؟</string>
+    <string name="notif_permission_message">يحتاج MediTrack إذن الإشعارات ليذكّرك في أوقات جرعاتك.</string>
+    <string name="notif_permission_allow">سماح</string>
+    <string name="notif_permission_later">ليس الآن</string>
 </resources>

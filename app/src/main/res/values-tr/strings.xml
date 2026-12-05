@@ -307,4 +307,23 @@
     <string name="scan_permission">Tarama için kamera izni gerekli. Yine de fotoğraf seçebilir veya adıyla arayabilirsiniz.</string>
     <string name="scan_open_settings">Ayarlar</string>
     <string name="scan_disclaimer">Yapay zekâ hata yapabilir. Adın kutunuzla aynı olduğunu kontrol edin.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_reminders">İlaç hatırlatmaları</string>
+    <string name="notif_channel_reminders_desc">Doz saatlerinizde Alındı / Alınmadı düğmeli hatırlatmalar</string>
+    <string name="notif_channel_updates">Doz güncellemeleri</string>
+    <string name="notif_title">%1$s zamanı</string>
+    <string name="notif_snooze">10 dk ertele</string>
+    <string name="notif_undo">Geri al</string>
+    <string name="notif_logged_taken">%1$s alındı olarak kaydedildi</string>
+    <string name="notif_logged_missed">%1$s alınmadı olarak işaretlendi</string>
+    <string name="notif_snoozed">%1$s saatine ertelendi</string>
+    <string name="notif_missed_title">Kaçırıldı: %1$s</string>
+    <string name="notif_missed_body">%1$s dozu bir saat içinde işaretlenmedi, alınmadı olarak kaydedildi.</string>
+    <string name="notif_took_it">Aldım</string>
+    <string name="dose_saved_offline">Telefonunuza kaydedildi. İnternete bağlanınca eşitlenecek.</string>
+    <string name="notif_permission_title">Hatırlatmalar açılsın mı?</string>
+    <string name="notif_permission_message">MediTrack\'in doz saatlerinde size hatırlatma yapabilmesi için bildirim izni gerekiyor.</string>
+    <string name="notif_permission_allow">İzin ver</string>
+    <string name="notif_permission_later">Şimdi değil</string>
 </resources>

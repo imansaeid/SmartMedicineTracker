@@ -9,6 +9,12 @@ import com.medicineapp.data.network.ApiResult
 import com.medicineapp.domain.Dose
 import com.medicineapp.domain.DoseStatus
 import com.medicineapp.domain.TodayPlanBuilder
+import com.medicineapp.notifications.AutoMissedWorker
+import com.medicineapp.notifications.DoseStore
+import com.medicineapp.notifications.DoseSync
+import com.medicineapp.notifications.Reminder
+import com.medicineapp.notifications.ReminderNotifier
+import com.medicineapp.notifications.ReminderSync
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -88,7 +94,10 @@ class HomeViewModel : ViewModel() {
                 return@launch
             }
 
-            val logs = (history as? ApiResult.Success)?.data.orEmpty()
+            val store = DoseStore(MediTrackApp.instance)
+            // answers given offline / from notifications that the server doesn't have yet
+            val logs = (history as? ApiResult.Success)?.data.orEmpty() + store.pendingLogs()
+            ReminderSync.sync(MediTrackApp.instance, medicines.data, schedules.data)
             val plan = TodayPlanBuilder.build(medicines.data, schedules.data, logs)
             val summary = (summaryNow.await() as? ApiResult.Success)?.data.orEmpty() +
                 (summaryPrev.await() as? ApiResult.Success)?.data.orEmpty()
@@ -120,22 +129,37 @@ class HomeViewModel : ViewModel() {
         return count
     }
 
-    /** Taken / Not taken. Updates the screen at once, then tells the server. */
+    /** Taken / Not taken. Updates the screen at once, then tells the server (or queues it when offline). */
     fun mark(dose: Dose, taken: Boolean) {
         val newStatus = if (taken) DoseStatus.TAKEN else DoseStatus.MISSED
         val before = _state.value.doses
+        val ctx = MediTrackApp.instance
+        val scheduled = dose.scheduledTimeFor(LocalDate.now())
+        val doseIndex = before.filter { it.medicine.medicineId == dose.medicine.medicineId }
+            .sortedBy { it.time }.indexOfFirst { it.time == dose.time }.coerceAtLeast(0)
         _state.update { s -> s.copy(doses = s.doses.map { if (it.sameAs(dose)) it.copy(status = newStatus) else it }) }
 
+        // the reminder for this dose is answered: remove it and stop the auto-missed timer
+        val reminder = Reminder(dose.medicine.medicineId, doseIndex, dose.title, "%02d:%02d".format(dose.time.hour, dose.time.minute), "", scheduled)
+        ReminderNotifier.cancel(ctx, reminder)
+        AutoMissedWorker.cancel(ctx, reminder)
+
         viewModelScope.launch {
-            val result = graph.doseRepository.mark(
-                dose.medicine.medicineId, dose.scheduledTimeFor(LocalDate.now()), taken
-            )
-            if (result is ApiResult.Success) {
-                _messages.send(if (taken) R.string.dose_logged_taken else R.string.dose_logged_missed)
-                reloadQuietly() // streak & ring
-            } else {
-                _state.update { it.copy(doses = before) }
-                _messages.send(if (result is ApiResult.NetworkError) R.string.error_network else R.string.error_generic)
+            when (val result = graph.doseRepository.mark(dose.medicine.medicineId, scheduled, taken)) {
+                is ApiResult.Success -> {
+                    DoseStore(ctx).mark(dose.medicine.medicineId, scheduled, taken, synced = true)
+                    _messages.send(if (taken) R.string.dose_logged_taken else R.string.dose_logged_missed)
+                    reloadQuietly() // streak & ring
+                }
+                ApiResult.NetworkError -> {
+                    // keep the answer and send it when the connection is back
+                    DoseSync.enqueue(ctx, dose.medicine.medicineId, scheduled, taken)
+                    _messages.send(R.string.dose_saved_offline)
+                }
+                is ApiResult.Error -> {
+                    _state.update { it.copy(doses = before) }
+                    _messages.send(R.string.error_generic)
+                }
             }
         }
     }

@@ -1,6 +1,14 @@
 package com.medicineapp.ui
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.medicineapp.notifications.DeviceTokenRegistrar
+import com.medicineapp.notifications.NotificationHelper
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -55,6 +63,31 @@ class MainActivity : AppCompatActivity() {
         observeSessionExpiry()
     }
 
+    private var homeSetupDone = false
+
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    /** First time Home is shown in this session: register for push and ask for notification permission. */
+    private fun onSignedInHome() {
+        if (homeSetupDone) return
+        homeSetupDone = true
+        DeviceTokenRegistrar.register(this)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            if (shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.notif_permission_title)
+                    .setMessage(R.string.notif_permission_message)
+                    .setNegativeButton(R.string.notif_permission_later, null)
+                    .setPositiveButton(R.string.notif_permission_allow) { _, _ ->
+                        notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    }.show()
+            } else notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
     private fun setupBottomBar() {
         binding.bottomNav.setupWithNavController(navController)
         // Re-selecting the current tab does nothing (instead of reloading it)
@@ -64,6 +97,7 @@ class MainActivity : AppCompatActivity() {
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val showBar = destination.id in topLevelDestinations
+            if (destination.id == R.id.homeFragment) onSignedInHome()
             binding.bottomBar.visibility = if (showBar) View.VISIBLE else View.GONE
             if (showBar) binding.fabAdd.show() else binding.fabAdd.hide()
         }
@@ -97,6 +131,8 @@ class MainActivity : AppCompatActivity() {
 
     /** Called by the profile screen. */
     fun logout() {
+        NotificationHelper.cancelAll(this)
+        androidx.work.WorkManager.getInstance(this).cancelAllWork()
         graph.authRepository.logout()
         navController.navigate(R.id.toLoginClearAll)
     }

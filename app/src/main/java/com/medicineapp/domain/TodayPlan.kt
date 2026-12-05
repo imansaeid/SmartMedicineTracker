@@ -87,7 +87,9 @@ object TodayPlanBuilder {
         for (log in logs) {
             val at = DoseTimes.parseServerDateTime(log.scheduledTime) ?: continue
             if (at.toLocalDate() == date) {
-                logIndex[log.medicine to at.toLocalTime().withSecond(0).withNano(0)] = log.taken
+                // several answers for one dose (e.g. auto-missed, then "I took it"): taken wins
+                val key = log.medicine to at.toLocalTime().withSecond(0).withNano(0)
+                logIndex[key] = (logIndex[key] ?: false) || log.taken
             }
         }
 
