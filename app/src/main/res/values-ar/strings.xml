@@ -25,7 +25,7 @@
     <string name="nav_add_medicine">إضافة دواء</string>
 
     <string name="onboard1_title">كل أدويتك في مكان واحد</string>
-    <string name="onboard1_desc">أضف ما تتناوله، ومتى وكيف تتناوله، وسيرتّب MediTrack خطتك اليومية.</string>
+    <string name="onboard1_desc">أضف ما تتناوله، ومتى وكيف تتناوله، وسيرتّب TYM خطتك اليومية.</string>
     <string name="onboard2_title">فحص أمان قبل كل دواء جديد</string>
     <string name="onboard2_desc">نقارن المواد الفعّالة بأدويتك الحالية وبالحساسية والأمراض المزمنة لديك.</string>
     <string name="onboard3_title">تذكيرات يمكنك الرد عليها</string>
@@ -45,7 +45,7 @@
     <string name="field_full_name">الاسم الكامل</string>
     <string name="field_phone">رقم الهاتف</string>
     <string name="login_button">تسجيل الدخول</string>
-    <string name="login_no_account">جديد على MediTrack؟</string>
+    <string name="login_no_account">جديد على TYM؟</string>
     <string name="login_create_account">إنشاء حساب</string>
     <string name="login_failed">البريد الإلكتروني أو كلمة المرور غير صحيحة.</string>
     <string name="server_settings">إعدادات الخادم</string>
@@ -108,7 +108,7 @@
     <string name="allergy_paracetamol">الباراسيتامول</string>
 
     <string name="server_dialog_title">عنوان الخادم</string>
-    <string name="server_dialog_message">عنوان خادم MediTrack على شبكتك، مثل http://192.168.1.45:8000/</string>
+    <string name="server_dialog_message">عنوان خادم TYM على شبكتك، مثل http://192.168.1.45:8000/</string>
     <string name="server_saved">تم حفظ عنوان الخادم</string>
     <string name="error_url">أدخل عنوانًا يبدأ بـ http:// أو https://</string>
     <string name="settings_title">الإعدادات</string>
@@ -349,7 +349,7 @@
     <string name="notif_took_it">أخذتها</string>
     <string name="dose_saved_offline">تم الحفظ على هاتفك وستتم المزامنة عند الاتصال بالإنترنت.</string>
     <string name="notif_permission_title">تفعيل التذكيرات؟</string>
-    <string name="notif_permission_message">يحتاج MediTrack إذن الإشعارات ليذكّرك في أوقات جرعاتك.</string>
+    <string name="notif_permission_message">يحتاج TYM إذن الإشعارات ليذكّرك في أوقات جرعاتك.</string>
     <string name="notif_permission_allow">سماح</string>
     <string name="notif_permission_later">ليس الآن</string>
 
@@ -408,5 +408,5 @@
     <string name="profile_saved">تم حفظ الملف</string>
     <string name="error_email_in_use">قد يكون هذا البريد مستخدمًا. جرّب بريدًا آخر.</string>
     <string name="profile_local_note">الجنس وسنة الميلاد والطول والوزن محفوظة على هذا الهاتف.</string>
-    <string name="app_version">MediTrack %1$s</string>
+    <string name="app_version">Track Your Medicines (TYM) · الإصدار %1$s</string>
 </resources>

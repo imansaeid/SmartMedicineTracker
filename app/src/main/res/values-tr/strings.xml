@@ -25,7 +25,7 @@
     <string name="nav_add_medicine">İlaç ekle</string>
 
     <string name="onboard1_title">Tüm ilaçlarınız tek bir yerde</string>
-    <string name="onboard1_desc">Ne aldığınızı, ne zaman ve nasıl aldığınızı ekleyin. MediTrack günlük planınızı hazırlar.</string>
+    <string name="onboard1_desc">Ne aldığınızı, ne zaman ve nasıl aldığınızı ekleyin. TYM günlük planınızı hazırlar.</string>
     <string name="onboard2_title">Her yeni ilaçtan önce güvenlik kontrolü</string>
     <string name="onboard2_desc">Etken maddeleri kullandığınız ilaçlarla, alerjilerinizle ve hastalıklarınızla karşılaştırırız.</string>
     <string name="onboard3_title">Yanıtlayabileceğiniz hatırlatmalar</string>
@@ -45,7 +45,7 @@
     <string name="field_full_name">Ad soyad</string>
     <string name="field_phone">Telefon numarası</string>
     <string name="login_button">Giriş yap</string>
-    <string name="login_no_account">MediTrack\'te yeni misiniz?</string>
+    <string name="login_no_account">TYM\'de yeni misiniz?</string>
     <string name="login_create_account">Hesap oluştur</string>
     <string name="login_failed">E-posta veya şifre hatalı.</string>
     <string name="server_settings">Sunucu ayarları</string>
@@ -108,7 +108,7 @@
     <string name="allergy_paracetamol">Parasetamol</string>
 
     <string name="server_dialog_title">Sunucu adresi</string>
-    <string name="server_dialog_message">Ağınızdaki MediTrack sunucusunun adresi, örneğin http://192.168.1.45:8000/</string>
+    <string name="server_dialog_message">Ağınızdaki TYM sunucusunun adresi, örneğin http://192.168.1.45:8000/</string>
     <string name="server_saved">Sunucu adresi kaydedildi</string>
     <string name="error_url">http:// veya https:// ile başlayan bir adres girin</string>
     <string name="settings_title">Ayarlar</string>
@@ -325,7 +325,7 @@
     <string name="notif_took_it">Aldım</string>
     <string name="dose_saved_offline">Telefonunuza kaydedildi. İnternete bağlanınca eşitlenecek.</string>
     <string name="notif_permission_title">Hatırlatmalar açılsın mı?</string>
-    <string name="notif_permission_message">MediTrack\'in doz saatlerinde size hatırlatma yapabilmesi için bildirim izni gerekiyor.</string>
+    <string name="notif_permission_message">TYM\'nin doz saatlerinde size hatırlatma yapabilmesi için bildirim izni gerekiyor.</string>
     <string name="notif_permission_allow">İzin ver</string>
     <string name="notif_permission_later">Şimdi değil</string>
 
@@ -384,5 +384,5 @@
     <string name="profile_saved">Profil kaydedildi</string>
     <string name="error_email_in_use">Bu e-posta kullanımda olabilir. Başka birini deneyin.</string>
     <string name="profile_local_note">Cinsiyet, doğum yılı, boy ve kilo bu telefonda saklanır.</string>
-    <string name="app_version">MediTrack %1$s</string>
+    <string name="app_version">Track Your Medicines (TYM) · s%1$s</string>
 </resources>

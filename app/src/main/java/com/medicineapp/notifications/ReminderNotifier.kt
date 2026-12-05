@@ -15,7 +15,7 @@ import com.medicineapp.R
 import com.medicineapp.ui.MainActivity
 import com.medicineapp.util.LocaleHelper
 
-/** Builds every MediTrack notification (in the app language, with Taken / Not taken / Snooze actions). */
+/** Builds every TYM notification (in the app language, with Taken / Not taken / Snooze actions). */
 object ReminderNotifier {
     const val CHANNEL_REMINDERS = "medicine_reminders"
     const val CHANNEL_UPDATES = "dose_updates"

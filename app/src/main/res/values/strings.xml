@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">MediTrack</string>
+    <string name="app_name" translatable="false">TYM</string>
+    <string name="app_full_name" translatable="false">Track Your Medicines</string>
     <string name="app_tagline">Your medicines, safe and on time</string>
 
     <!-- Common -->
@@ -29,7 +30,7 @@
 
     <!-- Onboarding -->
     <string name="onboard1_title">All your medicines in one place</string>
-    <string name="onboard1_desc">Add what you take, when you take it, and how. MediTrack builds your daily plan.</string>
+    <string name="onboard1_desc">Add what you take, when you take it, and how. TYM builds your daily plan.</string>
     <string name="onboard2_title">Safety checks before every new medicine</string>
     <string name="onboard2_desc">We compare active ingredients with what you already take, your allergies and your conditions.</string>
     <string name="onboard3_title">Reminders you can answer</string>
@@ -50,7 +51,7 @@
     <string name="field_full_name">Full name</string>
     <string name="field_phone">Phone number</string>
     <string name="login_button">Sign in</string>
-    <string name="login_no_account">New to MediTrack?</string>
+    <string name="login_no_account">New to TYM?</string>
     <string name="login_create_account">Create an account</string>
     <string name="login_failed">Email or password is incorrect.</string>
     <string name="server_settings">Server settings</string>
@@ -118,7 +119,7 @@
 
     <!-- Server settings -->
     <string name="server_dialog_title">Server address</string>
-    <string name="server_dialog_message">The address of the MediTrack server on your network, for example http://192.168.1.45:8000/</string>
+    <string name="server_dialog_message">The address of the TYM server on your network, for example http://192.168.1.45:8000/</string>
     <string name="server_saved">Server address saved</string>
     <string name="error_url">Enter an address that starts with http:// or https://</string>
     <!-- Settings -->
@@ -345,7 +346,7 @@
     <string name="notif_took_it">I took it</string>
     <string name="dose_saved_offline">Saved on your phone. It will sync when you\'re online.</string>
     <string name="notif_permission_title">Turn on reminders?</string>
-    <string name="notif_permission_message">MediTrack needs notification permission to remind you at your dose times.</string>
+    <string name="notif_permission_message">TYM needs notification permission to remind you at your dose times.</string>
     <string name="notif_permission_allow">Allow</string>
     <string name="notif_permission_later">Not now</string>
 
@@ -404,5 +405,5 @@
     <string name="profile_saved">Profile saved</string>
     <string name="error_email_in_use">This email may already be in use. Try another one.</string>
     <string name="profile_local_note">Sex, birth year, height and weight are kept on this phone.</string>
-    <string name="app_version">MediTrack %1$s</string>
+    <string name="app_version">Track Your Medicines (TYM) · v%1$s</string>
 </resources>
