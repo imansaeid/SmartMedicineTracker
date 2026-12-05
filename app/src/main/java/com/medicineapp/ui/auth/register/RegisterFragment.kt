@@ -11,7 +11,7 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.chip.Chip
+import com.medicineapp.ui.common.HealthChipPicker
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
@@ -150,83 +150,10 @@ class RegisterFragment : Fragment() {
         birthYearLayout.helperText = getString(R.string.age_years, vm.ageFor(year))
     }
 
-    // ── Steps 3 & 4: chip pickers with "None" and custom entries ──
     private fun setupChipStep(
-        group: ChipGroup,
-        otherLayout: TextInputLayout,
-        otherInput: TextInputEditText,
-        options: List<HealthOption>,
-        selected: MutableSet<String>,
-        custom: MutableSet<String>
-    ) {
-        group.removeAllViews()
-        lateinit var noneChip: Chip
-
-        fun refreshNone() {
-            noneChip.isChecked = selected.isEmpty() && custom.isEmpty()
-        }
-
-        options.forEach { option ->
-            group.addView(makeChip(getString(option.label), option.key in selected) { checked ->
-                if (checked) selected += option.key else selected -= option.key
-                refreshNone()
-            })
-        }
-        fun addCustomChip(name: String) {
-            val chip = makeChip(name, true) { }
-            chip.isCloseIconVisible = true
-            chip.isCheckable = false
-            chip.setChipBackgroundColorResource(R.color.primary_container)
-            chip.setOnCloseIconClickListener {
-                custom -= name
-                group.removeView(chip)
-                refreshNone()
-            }
-            group.addView(chip, group.childCount - 1) // before "None"
-        }
-
-        noneChip = makeChip(getString(R.string.none_of_these), false) { checked ->
-            if (checked) {
-                selected.clear()
-                custom.clear()
-                // Uncheck every suggestion and drop custom chips
-                for (i in group.childCount - 1 downTo 0) {
-                    val chip = group.getChildAt(i) as Chip
-                    if (chip === noneChip) continue
-                    if (chip.isCloseIconVisible) group.removeView(chip) else chip.isChecked = false
-                }
-            }
-        }
-        group.addView(noneChip)
-        custom.forEach { addCustomChip(it) }
-        refreshNone()
-
-        fun addFromInput() {
-            val name = otherInput.text.toString().trim().lowercase()
-            if (name.isEmpty()) return
-            val known = options.firstOrNull { it.key == name || getString(it.label).equals(name, true) }
-            if (known != null) {
-                selected += known.key
-                (group.getChildAt(options.indexOf(known)) as Chip).isChecked = true
-            } else if (custom.add(name)) {
-                addCustomChip(name)
-            }
-            otherInput.text = null
-            refreshNone()
-        }
-        otherLayout.setEndIconOnClickListener { addFromInput() }
-        otherInput.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_DONE) { addFromInput(); true } else false
-        }
-    }
-
-    private fun makeChip(text: String, checked: Boolean, onChange: (Boolean) -> Unit): Chip =
-        Chip(requireContext()).apply {
-            this.text = text
-            isCheckable = true
-            isChecked = checked
-            setOnCheckedChangeListener { _, isChecked -> onChange(isChecked) }
-        }
+        group: ChipGroup, otherLayout: TextInputLayout, otherInput: TextInputEditText,
+        options: List<HealthOption>, selected: MutableSet<String>, custom: MutableSet<String>
+    ) = HealthChipPicker.setup(requireContext(), group, otherLayout, otherInput, options, selected, custom)
 
     override fun onDestroyView() {
         super.onDestroyView()

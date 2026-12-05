@@ -16,7 +16,7 @@ class ProgressRingView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null
 ) : View(context, attrs) {
 
-    private val stroke = resources.displayMetrics.density * 10f
+    private var stroke = resources.displayMetrics.density * 10f
 
     private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -32,6 +32,13 @@ class ProgressRingView @JvmOverloads constructor(
     private val oval = RectF()
     private var shown = 0f
     private var animator: ValueAnimator? = null
+
+    fun setThicknessDp(dp: Float) {
+        stroke = resources.displayMetrics.density * dp
+        trackPaint.strokeWidth = stroke
+        progressPaint.strokeWidth = stroke
+        invalidate()
+    }
 
     /** 0f..1f */
     fun setProgress(value: Float, animate: Boolean = true) {

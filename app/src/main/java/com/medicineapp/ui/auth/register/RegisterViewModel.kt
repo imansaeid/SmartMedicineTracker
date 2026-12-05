@@ -148,6 +148,8 @@ class RegisterViewModel : ViewModel() {
             graph.session.phone = phone.trim()
             graph.session.gender = gender
             graph.session.birthYear = birthYear
+            graph.session.conditionsReviewed = true
+            graph.session.allergiesReviewed = true
 
             val health = graph.healthRepository
             val results = listOf(

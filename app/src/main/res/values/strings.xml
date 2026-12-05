@@ -361,4 +361,46 @@
     <string name="status_not_logged">Not logged</string>
     <string name="history_prev_month">Previous month</string>
     <string name="history_next_month">Next month</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_health">Health profile</string>
+    <string name="percent">%1$d%%</string>
+    <string name="profile_completion_a11y">Profile %1$d%% complete</string>
+    <string name="profile_completion_hint">Complete your profile so safety checks know more about you. Next: %1$s.</string>
+    <string name="profile_completion_done">Your profile is complete. Safety checks use all of it.</string>
+    <string name="missing_phone">phone number</string>
+    <string name="missing_gender">sex</string>
+    <string name="missing_birth">birth year</string>
+    <string name="missing_body">height and weight</string>
+    <string name="missing_conditions">chronic conditions</string>
+    <string name="missing_allergies">allergies</string>
+    <string name="missing_safety">turn on the safety profile</string>
+    <string name="row_conditions">Chronic conditions</string>
+    <string name="row_allergies">Drug allergies</string>
+    <string name="row_body">Height &amp; weight</string>
+    <string name="row_about">Sex &amp; age</string>
+    <string name="value_none">None</string>
+    <string name="value_not_set">Not set</string>
+    <string name="bmi">BMI %1$s</string>
+    <string name="safety_on_title">Safety profile is on</string>
+    <string name="safety_off_title">Safety profile is off</string>
+    <string name="safety_on_desc">New medicines are checked against your conditions and allergies.</string>
+    <string name="safety_off_desc">Turn on to check new medicines against your conditions and allergies.</string>
+    <string name="safety_turned_on">Safety profile turned on</string>
+    <string name="safety_turned_off">Safety profile turned off</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_on">On</string>
+    <string name="settings_off">Off</string>
+    <string name="settings_alarms">Exact reminder times</string>
+    <string name="settings_alarms_off">Allow</string>
+    <string name="field_height">Height</string>
+    <string name="field_weight">Weight</string>
+    <string name="error_height">Enter 50–250 cm</string>
+    <string name="error_weight">Enter 20–300 kg</string>
+    <string name="profile_saved">Profile saved</string>
+    <string name="error_email_in_use">This email may already be in use. Try another one.</string>
+    <string name="profile_local_note">Sex, birth year, height and weight are kept on this phone.</string>
+    <string name="app_version">MediTrack %1$s</string>
 </resources>

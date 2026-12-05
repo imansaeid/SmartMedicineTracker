@@ -34,6 +34,15 @@ class SessionManager(context: Context) {
         get() = prefs.getInt(KEY_BIRTH_YEAR, 0)
         set(value) = prefs.edit().putInt(KEY_BIRTH_YEAR, value).apply()
 
+    /** The user answered the conditions / allergies question (an empty list then means "none"). */
+    var conditionsReviewed: Boolean
+        get() = prefs.getBoolean("conditions_reviewed", false)
+        set(value) = prefs.edit().putBoolean("conditions_reviewed", value).apply()
+
+    var allergiesReviewed: Boolean
+        get() = prefs.getBoolean("allergies_reviewed", false)
+        set(value) = prefs.edit().putBoolean("allergies_reviewed", value).apply()
+
     /** cm, 0 = not set */
     var heightCm: Int
         get() = prefs.getInt(KEY_HEIGHT, 0)
@@ -45,6 +54,10 @@ class SessionManager(context: Context) {
         set(value) = prefs.edit().putFloat(KEY_WEIGHT, value).apply()
 
     fun saveLogin(token: String, userId: Int, name: String, email: String) {
+        // Profile details on this phone belong to one account: drop them when someone else signs in
+        if (prefs.getInt(KEY_OWNER, -1) != userId) {
+            prefs.edit().clear().putInt(KEY_OWNER, userId).apply()
+        }
         prefs.edit()
             .putString(KEY_TOKEN, token)
             .putInt(KEY_USER_ID, userId)
@@ -53,7 +66,8 @@ class SessionManager(context: Context) {
             .apply()
     }
 
-    fun clear() = prefs.edit().clear().apply()
+    /** Sign out: forget the token, keep this account's on-phone profile details for the next sign-in. */
+    fun clear() = prefs.edit().remove(KEY_TOKEN).remove(KEY_USER_ID).apply()
 
     private companion object {
         const val KEY_TOKEN = "jwt_token"
@@ -65,5 +79,6 @@ class SessionManager(context: Context) {
         const val KEY_BIRTH_YEAR = "birth_year"
         const val KEY_HEIGHT = "height_cm"
         const val KEY_WEIGHT = "weight_kg"
+        const val KEY_OWNER = "profile_owner"
     }
 }

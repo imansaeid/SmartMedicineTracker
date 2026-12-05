@@ -341,4 +341,46 @@
     <string name="status_not_logged">Kaydedilmedi</string>
     <string name="history_prev_month">Önceki ay</string>
     <string name="history_next_month">Sonraki ay</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profil</string>
+    <string name="profile_edit">Profili düzenle</string>
+    <string name="profile_health">Sağlık profili</string>
+    <string name="percent">%%%1$d</string>
+    <string name="profile_completion_a11y">Profil %%%1$d tamamlandı</string>
+    <string name="profile_completion_hint">Güvenlik kontrollerinin sizi daha iyi tanıması için profilinizi tamamlayın. Sıradaki: %1$s.</string>
+    <string name="profile_completion_done">Profiliniz tamamlandı. Güvenlik kontrolleri hepsini kullanıyor.</string>
+    <string name="missing_phone">telefon numarası</string>
+    <string name="missing_gender">cinsiyet</string>
+    <string name="missing_birth">doğum yılı</string>
+    <string name="missing_body">boy ve kilo</string>
+    <string name="missing_conditions">kronik hastalıklar</string>
+    <string name="missing_allergies">alerjiler</string>
+    <string name="missing_safety">güvenlik profilini açın</string>
+    <string name="row_conditions">Kronik hastalıklar</string>
+    <string name="row_allergies">İlaç alerjileri</string>
+    <string name="row_body">Boy ve kilo</string>
+    <string name="row_about">Cinsiyet ve yaş</string>
+    <string name="value_none">Yok</string>
+    <string name="value_not_set">Belirtilmedi</string>
+    <string name="bmi">VKİ %1$s</string>
+    <string name="safety_on_title">Güvenlik profili açık</string>
+    <string name="safety_off_title">Güvenlik profili kapalı</string>
+    <string name="safety_on_desc">Yeni ilaçlar hastalıklarınız ve alerjilerinizle karşılaştırılır.</string>
+    <string name="safety_off_desc">Yeni ilaçları hastalıklarınız ve alerjilerinizle karşılaştırmak için açın.</string>
+    <string name="safety_turned_on">Güvenlik profili açıldı</string>
+    <string name="safety_turned_off">Güvenlik profili kapatıldı</string>
+    <string name="settings_notifications">Bildirimler</string>
+    <string name="settings_on">Açık</string>
+    <string name="settings_off">Kapalı</string>
+    <string name="settings_alarms">Tam hatırlatma saatleri</string>
+    <string name="settings_alarms_off">İzin ver</string>
+    <string name="field_height">Boy</string>
+    <string name="field_weight">Kilo</string>
+    <string name="error_height">50–250 cm girin</string>
+    <string name="error_weight">20–300 kg girin</string>
+    <string name="profile_saved">Profil kaydedildi</string>
+    <string name="error_email_in_use">Bu e-posta kullanımda olabilir. Başka birini deneyin.</string>
+    <string name="profile_local_note">Cinsiyet, doğum yılı, boy ve kilo bu telefonda saklanır.</string>
+    <string name="app_version">MediTrack %1$s</string>
 </resources>

@@ -361,4 +361,46 @@
     <string name="status_not_logged">غير مسجّلة</string>
     <string name="history_prev_month">الشهر السابق</string>
     <string name="history_next_month">الشهر التالي</string>
+
+    <!-- Profile -->
+    <string name="profile_title">الملف الشخصي</string>
+    <string name="profile_edit">تعديل الملف</string>
+    <string name="profile_health">الملف الصحي</string>
+    <string name="percent">%1$d%%</string>
+    <string name="profile_completion_a11y">اكتمل الملف بنسبة %1$d%%</string>
+    <string name="profile_completion_hint">أكمل ملفك لتعرف فحوصات الأمان المزيد عنك. التالي: %1$s.</string>
+    <string name="profile_completion_done">ملفك مكتمل، وفحوصات الأمان تستخدمه كله.</string>
+    <string name="missing_phone">رقم الهاتف</string>
+    <string name="missing_gender">الجنس</string>
+    <string name="missing_birth">سنة الميلاد</string>
+    <string name="missing_body">الطول والوزن</string>
+    <string name="missing_conditions">الأمراض المزمنة</string>
+    <string name="missing_allergies">الحساسية</string>
+    <string name="missing_safety">فعّل ملف الأمان</string>
+    <string name="row_conditions">الأمراض المزمنة</string>
+    <string name="row_allergies">حساسية الأدوية</string>
+    <string name="row_body">الطول والوزن</string>
+    <string name="row_about">الجنس والعمر</string>
+    <string name="value_none">لا يوجد</string>
+    <string name="value_not_set">غير محدد</string>
+    <string name="bmi">مؤشر الكتلة %1$s</string>
+    <string name="safety_on_title">ملف الأمان مفعّل</string>
+    <string name="safety_off_title">ملف الأمان غير مفعّل</string>
+    <string name="safety_on_desc">تُفحص الأدوية الجديدة مقابل أمراضك وحساسيتك.</string>
+    <string name="safety_off_desc">فعّله لفحص الأدوية الجديدة مقابل أمراضك وحساسيتك.</string>
+    <string name="safety_turned_on">تم تفعيل ملف الأمان</string>
+    <string name="safety_turned_off">تم إيقاف ملف الأمان</string>
+    <string name="settings_notifications">الإشعارات</string>
+    <string name="settings_on">مفعّلة</string>
+    <string name="settings_off">متوقفة</string>
+    <string name="settings_alarms">أوقات تذكير دقيقة</string>
+    <string name="settings_alarms_off">سماح</string>
+    <string name="field_height">الطول</string>
+    <string name="field_weight">الوزن</string>
+    <string name="error_height">أدخل 50–250 سم</string>
+    <string name="error_weight">أدخل 20–300 كغ</string>
+    <string name="profile_saved">تم حفظ الملف</string>
+    <string name="error_email_in_use">قد يكون هذا البريد مستخدمًا. جرّب بريدًا آخر.</string>
+    <string name="profile_local_note">الجنس وسنة الميلاد والطول والوزن محفوظة على هذا الهاتف.</string>
+    <string name="app_version">MediTrack %1$s</string>
 </resources>
