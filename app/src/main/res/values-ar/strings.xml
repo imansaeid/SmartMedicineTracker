@@ -167,6 +167,15 @@
     <string name="status_missed">فائتة</string>
     <string name="status_late">متأخرة</string>
     <string name="status_upcoming">قادمة</string>
+    <string name="home_quick_actions">إجراءات سريعة</string>
+    <string name="home_scan_medicine">مسح دواء</string>
+    <string name="scan_info_title">معلومات الدواء</string>
+    <string name="scan_info_ingredient">المادة الفعالة</string>
+    <string name="scan_info_form">الشكل</string>
+    <string name="scan_info_strength">التركيز</string>
+    <string name="scan_info_description">الوصف</string>
+    <string name="scan_info_not_found">الدواء غير موجود في قاعدة البيانات</string>
+    <string name="scan_info_add_to_my_medicines">إضافة إلى أدويتي</string>
     <string name="home_today">اليوم</string>
     <string name="home_calendar">التقويم</string>
     <string name="home_empty_title">أضف دواءك الأول</string>

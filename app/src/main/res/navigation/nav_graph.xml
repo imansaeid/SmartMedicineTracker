@@ -71,7 +71,20 @@
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.medicineapp.ui.home.HomeFragment"
-        android:label="@string/nav_home" />
+        android:label="@string/nav_home">
+        <action
+            android:id="@+id/toScanInfo"
+            app:destination="@id/scanInfoFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/fade_out" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/scanInfoFragment"
+        android:name="com.medicineapp.ui.scan.ScanInfoFragment"
+        android:label="@string/scan_info_title" />
 
     <fragment
         android:id="@+id/medicinesFragment"

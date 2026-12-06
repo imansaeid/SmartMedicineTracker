@@ -65,6 +65,8 @@ class HomeFragment : Fragment() {
         binding.btnInteractions.setOnClickListener { selectTab(R.id.medicinesFragment) }
         binding.safetyBadge.setOnClickListener { selectTab(R.id.profileFragment) }
         binding.btnStateAction.setOnClickListener { (activity as? MainActivity)?.openAddMedicine() }
+        binding.cardScan.setOnClickListener { findNavController().navigate(R.id.toScanInfo) }
+        binding.cardAddMedicine.setOnClickListener { (activity as? MainActivity)?.openAddMedicine() }
 
         collectWhileStarted(vm.state) { render(it) }
         collectWhileStarted(vm.messages) { snack(it) }

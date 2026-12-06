@@ -28,7 +28,7 @@ class AppPrefs(context: Context) {
 
     companion object {
         private const val KEY_LANGUAGE = "language"
-        const val DEFAULT_SERVER_URL = "http://192.168.1.45:8000/"
+        const val DEFAULT_SERVER_URL = "http://192.168.1.104:8000/"
         private const val KEY_ONBOARDING = "onboarding_seen"
         private const val KEY_SERVER_URL = "server_url"
         private const val KEY_THEME = "theme_mode"

@@ -159,6 +159,15 @@
     <string name="status_missed">Kaçırıldı</string>
     <string name="status_late">Gecikti</string>
     <string name="status_upcoming">Bekliyor</string>
+    <string name="home_quick_actions">Hızlı İşlemler</string>
+    <string name="home_scan_medicine">İlaç Tara</string>
+    <string name="scan_info_title">İlaç Bilgisi</string>
+    <string name="scan_info_ingredient">Etken Madde</string>
+    <string name="scan_info_form">Form</string>
+    <string name="scan_info_strength">Doz</string>
+    <string name="scan_info_description">Açıklama</string>
+    <string name="scan_info_not_found">İlaç veritabanında bulunamadı</string>
+    <string name="scan_info_add_to_my_medicines">İlaçlarıma Ekle</string>
     <string name="home_today">Bugün</string>
     <string name="home_calendar">Takvim</string>
     <string name="home_empty_title">İlk ilacınızı ekleyin</string>

@@ -176,6 +176,15 @@
     <string name="status_missed">Missed</string>
     <string name="status_late">Late</string>
     <string name="status_upcoming">Upcoming</string>
+    <string name="home_quick_actions">Quick Actions</string>
+    <string name="home_scan_medicine">Scan Medicine</string>
+    <string name="scan_info_title">Medicine Info</string>
+    <string name="scan_info_ingredient">Active Ingredient</string>
+    <string name="scan_info_form">Form</string>
+    <string name="scan_info_strength">Strength</string>
+    <string name="scan_info_description">Description</string>
+    <string name="scan_info_not_found">Medicine not found in database</string>
+    <string name="scan_info_add_to_my_medicines">Add to My Medicines</string>
     <string name="home_today">Today</string>
     <string name="home_calendar">Calendar</string>
     <string name="home_empty_title">Add your first medicine</string>
